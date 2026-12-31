@@ -1,0 +1,78 @@
+<section id="g160">
+<style>
+#g160{--mint:#83ead1;--paper:#e6f4f2;--sub:#9cb7c6;--hair:#244150;color:var(--paper);font:15px/1.5 system-ui,sans-serif;background:radial-gradient(ellipse at 45% 16%,#113042,transparent 62%),#071523;min-height:93vh;padding:24px max(16px,calc((100% - 1340px)/2));isolation:isolate}
+#g160 *{min-width:0;box-sizing:border-box}
+#g160 .top,#g160 .buttons,#g160 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#g160 .top{justify-content:space-between;border-bottom:1px solid var(--hair);padding:0 0 17px}
+#g160 .tiny,#g160 label,#g160 summary{font:600 11px/1.6 system-ui;color:var(--sub);text-transform:uppercase;letter-spacing:.105em}
+#g160 .top .tiny{color:var(--mint)}
+#g160 h1{font:500 clamp(30px,3.3vw,47px)/1.12 Georgia,serif;margin:9px 0 3px;letter-spacing:-.025em}
+#g160 h2{font-size:18px;font-weight:580;letter-spacing:-.02em;line-height:1.4;color:var(--paper);margin:0 0 14px}
+#g160 button,#g160 .link,#g160 select,#g160 input{font:500 14px/1.4 system-ui;color:#c9e7e8;padding:9px 12px;background:#102837;border:1px solid #355364;border-radius:8px;text-transform:none;letter-spacing:normal;cursor:pointer;text-decoration:none;max-width:100%}
+#g160 select,#g160 input{width:100%;margin:5px 0 12px;min-height:40px}
+#g160 input{font:14px/1.3 monospace;cursor:text}
+#g160 .buttons>*{flex:1 1 auto}
+#g160 button:hover,#g160 .link:hover{border-color:#90fce1}
+#g160 button:disabled{opacity:.5;cursor:wait}
+#g160 button.em{color:#092a30;background:var(--mint);border-color:transparent;font-weight:650}
+#g160 .grid{display:grid;grid-template-columns:minmax(290px,1fr) minmax(405px,1.48fr) minmax(264px,.95fr);gap:14px;padding:19px 0 12px;align-items:start}
+#g160 .box{border:1px solid var(--hair);border-radius:15px;background:#0b1d2bde;padding:20px}
+#g160 .space{margin:16px 0 5px}
+#g160 .rule{padding-top:14px;margin-top:16px;border-top:1px solid var(--hair)}
+#g160 .mono,#g160 output{display:block;font:13px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+#g160 output{font-size:clamp(17px,1.4vw,22px);color:#8eead0;margin:6px 0;letter-spacing:-.025em}
+#g160 .dim,#g160 p{font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+#g160 #world{display:block;width:100%;height:auto;cursor:grab;touch-action:none}
+#g160 #plane{height:auto;width:100%;max-width:265px;display:block;margin:4px auto}
+#g160 .frame{padding:15px;text-align:center;background:radial-gradient(ellipse at 50% 40%,#173749 0%,#091928 75%);border-color:#284859}
+#g160 .notes{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px;padding:13px 0 18px}
+#g160 .notes div{padding:0 15px;border-left:2px solid #356576}
+#g160 #token160{display:flex;font:bold 24px/1.4 monospace;gap:8px;justify-content:center}
+#g160 .stat{font-size:19px;font-weight:600;color:var(--paper);letter-spacing:-.02em}
+#g160 details{margin-top:14px}#g160 summary{cursor:pointer;color:var(--mint)}
+#g160 .steps{margin-top:10px} #g160 #err160{color:#ffbf85}
+#g160 #threads{padding:7px 0;text-align:left}
+#g160 .reading{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+#g160 .reading span{border-bottom:2px solid #86cfc3;padding:4px 0;text-align:center}
+#g160 .reading span:nth-child(2){border-color:#c39af1}
+#g160 .reading span:nth-child(3){border-color:#efb77a}
+#g160 :focus-visible{outline:3px solid #ffe592;outline-offset:2px}
+@media(max-width:1040px){#g160 .grid{grid-template-columns:1fr 1.35fr}#g160 .port{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:20px}}
+@media(max-width:720px){#g160{padding:16px 12px}#g160 .grid,#g160 .notes,#g160 .port{display:grid;grid-template-columns:1fr;gap:12px}#g160 .box{padding:14px}#g160 .frame{padding:8px}#g160 .top{gap:14px}#g160 .top .buttons{width:100%}}
+</style>
+<div class="top"><div><div class="tiny">AuraOS &nbsp; / &nbsp; EVE 160 &nbsp; / &nbsp; Local edition</div><h1>The Mathematical Garden</h1><p>1,099,220 laws · Eight generations · Six fixed anchors</p></div>
+<div class="buttons"><a class="link" href="#running160">Live garden ↓</a><button id="save160" class="em">Save score</button><button id="open160">Open score</button><input id="load160" hidden type="file" accept=".json"></div></div>
+<div class="grid">
+<div class="box"><h2>Perform a score</h2>
+<label>Instrument<select id="kind160"><option value="triad">Triad · two roots and time</option><option value="temporal">Temporal consequence</option><option value="3">Macro · 953,444</option><option value="0">Quadratic · 145,564</option><option value="1">Cubic and shell · 124</option><option value="2">Modular fold · 88</option></select></label>
+<div id="locator160" hidden><label>Row · starting at zero<input id="row160" value="689955" inputmode="numeric"></label></div>
+<label>Temporal position n<input id="n160" value="1200" inputmode="numeric"></label>
+<div class="buttons"><button id="zero160">0</button><button id="jump160">27</button><button id="max160">i64 max</button><button class="em" id="play160">Play</button></div>
+<div class="space tiny" id="title160">Accumulated consequence</div>
+<output id="value160" aria-live="polite">Opening the score…</output>
+<div class="mono dim" id="lane160"></div><div id="res160" class="reading"></div><div class="dim" id="detail160"></div>
+<div id="err160" role="status"></div>
+<div class="rule"><div class="tiny">Score in use</div><div class="mono" id="stats160"></div><details><summary>Show the relationships</summary><div id="parents160" class="mono steps"></div></details></div>
+</div>
+<div class="box frame"><div class="tiny">Six-cross Cipher12 &nbsp; / &nbsp; Triple torus &nbsp; / &nbsp; K27</div>
+<canvas id="world" width="1100" height="926" aria-label="Six fixed cross centers around a nested torus and a K27 cube"></canvas>
+<div id="orientation160" class="mono"></div><p>Drag to orbit the view. Turn the inner frame without moving the six face centers.</p>
+<div class="buttons steps"><button id="turnX">X +90°</button><button id="turnY">Y +90°</button><button id="turnZ">Z +90°</button><button id="turnFull">360°</button><button id="home160">Reset</button></div>
+<div class="rule" id="threads"></div></div>
+<div class="box port"><div>
+<h2>Follow a contact</h2>
+<label>Torus<select id="tor160"><option>Micro · Self</option><option>Meso · Other</option><option selected>Macro · Environment</option></select></label>
+<div class="row"><label style="flex:1">Pole<select id="pole160"></select></label><label style="flex:1">Arm<select id="arm160"></select></label></div>
+<div id="token160"></div><div class="dim" id="port160"></div>
+</div><div>
+<canvas width="560" height="392" id="plane" aria-label="Helical six by six grid and the selected algebraic glyph"></canvas>
+<div id="seek160" class="mono"></div>
+<div class="buttons steps"><button id="back160">← Step</button><button id="step160">Step →</button><button id="edge160">Seam</button></div>
+<p class="steps">The right arm colors the letter. Each digit has its own channel. A step past the last cell returns to the first.</p>
+</div></div>
+</div>
+<div class="notes">
+<div><div class="tiny">Witnessed return</div><div id="log160" class="mono"></div><button class="steps" id="return160">Save local returns</button></div>
+<div><div class="tiny">Continuous composition</div><div id="auto160" class="mono"></div><div class="buttons steps"><button id="last160">Latest law</button><button id="tree160">Highest triad</button></div></div>
+<div><div class="tiny">Play and grow</div><p>The sealed catalogue opens on demand. The autonomous garden below starts fresh. Run it to form new triads from admitted laws. Select one here to save it independently.</p></div>
+</div></section><div id="running160"></div>

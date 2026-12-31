@@ -1,0 +1,74 @@
+{
+  "authority": "NONE",
+  "shared_writes": 0,
+  "roles": [
+    "Witness",
+    "Recorder",
+    "Thinker",
+    "Judge",
+    "Observer",
+    "Actor",
+    "Witness"
+  ],
+  "checks": 1000,
+  "parts_compared": 3000,
+  "families": [
+    "CRT_FOLD",
+    "LIN_COMB",
+    "MUL",
+    "POLY_MOD",
+    "PREFIX_EX",
+    "SHELL4D",
+    "SHELL4D_PREFIX",
+    "SPAN_27",
+    "SPAN_3",
+    "SPAN_81",
+    "SPAN_9"
+  ],
+  "detached": [
+    {
+      "authority": "NONE",
+      "shared_writes": 0,
+      "kind": "triad",
+      "n": "9223372036854775807",
+      "parts": [
+        "75",
+        "7",
+        "933573719475861829839584738018555784083509557970857374109389133621502733974455"
+      ],
+      "residues": [
+        82,
+        99,
+        87
+      ],
+      "crt": 697706,
+      "bytes": 84,
+      "sha256": "638dbf281b042ec6f553a932d77ce60ee545850072f107c20bd3b7f919c2129e"
+    },
+    {
+      "authority": "NONE",
+      "shared_writes": 0,
+      "kind": "sum",
+      "n": "27",
+      "parts": [
+        "32598730890"
+      ],
+      "residues": [
+        60,
+        79,
+        94
+      ],
+      "crt": 46135,
+      "bytes": 2583,
+      "sha256": "de6225e0f6db562bd8a323588dab6e9bb5e4fdfbc8db2af5b7173f2405b4cce0"
+    }
+  ],
+  "nodes": 42,
+  "bit_changes_held": 672,
+  "scope": "EVE",
+  "ticket_count": 108,
+  "head": "1c8c9d0d4010d4d0d157ec5d57d0f1ae041dca52babef8ea473eb3e334dc0fd5",
+  "recipe_bytes": 52,
+  "integrity_bytes": 32,
+  "player_bytes": 7401
+}

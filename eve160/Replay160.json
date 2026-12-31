@@ -1,0 +1,66 @@
+{
+  "authority": "NONE",
+  "shared_writes": 0,
+  "tip": "bbeaafdfeac92ef52bd92c1f60f0b129ea5a3095965c3d8291476faac6de0a5e",
+  "keys": "d6439634455c12db22842b809b7ce3d4e2f69c5fa96871820a6719a7ea95f4f3",
+  "laws": 1099220,
+  "macro": 953444,
+  "primitives": 145776,
+  "pages": 512,
+  "hot_pages": 6,
+  "temporary_table_bytes": 52762560,
+  "expanded_coefficients": 4295542,
+  "primitive_parameters_including_moduli": 291712,
+  "stored_macro_output_coefficients": 0,
+  "max_terms": 5,
+  "ops": {
+    "PREFIX_EX": 34541,
+    "MUL": 120933,
+    "CRT_FOLD": 1883,
+    "POLY_MOD": 23805,
+    "SPAN_9": 87644,
+    "SPAN_27": 86961,
+    "SPAN_81": 85584,
+    "SPAN_3": 87677,
+    "LIN_COMB": 411022,
+    "SHELL4D": 6871,
+    "SHELL4D_PREFIX": 6523
+  },
+  "seconds": 12.7779,
+  "engine": "workspace cold reconstruction",
+  "reference": {
+    "where": "ThinkPad P1755875 export, internal pulse 1755872",
+    "digest": "d6439634455c12db22842b809b7ce3d4e2f69c5fa96871820a6719a7ea95f4f3",
+    "format": "SHA-256 of ordered canonical keys in S_quad_poly, S_cubic_poly, S_tri_mod, macro order. Each UTF-8 line ends with LF."
+  },
+  "match": true,
+  "replayBySeed": [
+    {
+      "pulse": 163850,
+      "laws": 87890,
+      "payload": "96892d9ba4957c654a1157383efffd921fda4f499cefce68981098908cc25669",
+      "match": true
+    },
+    {
+      "pulse": 206750,
+      "laws": 115637,
+      "payload": "83be7ed0807e9445b07b0ddca2031fbdf020cb9f9a63185f84404406d4132b78",
+      "match": true
+    },
+    {
+      "pulse": 336450,
+      "laws": 199094,
+      "payload": "ac3647f375fd95c686053d3560807e1d962f98f3c76ea220f02027efa69573c1",
+      "match": true
+    },
+    {
+      "pulse": 542390,
+      "laws": 330758,
+      "actual": 331056,
+      "payload": "9723ad0fb1ae1a4dea15b41585e334d433e217a78f5a357b18050009fd091c1e",
+      "match": false,
+      "generated_escalations": 3,
+      "recorded_escalations": 15
+    }
+  ]
+}

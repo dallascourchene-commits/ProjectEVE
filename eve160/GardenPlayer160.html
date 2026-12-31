@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVE 160 · Garden Score Player</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#071523}#g160{min-height:100vh}</style></head><body><section id="g160">
+<style>
+#g160{--mint:#83ead1;--paper:#e6f4f2;--sub:#9cb7c6;--hair:#244150;color:var(--paper);font:15px/1.5 system-ui,sans-serif;background:radial-gradient(ellipse at 45% 16%,#113042,transparent 62%),#071523;min-height:93vh;padding:24px max(16px,calc((100% - 1340px)/2));isolation:isolate}
+#g160 *{min-width:0;box-sizing:border-box}
+#g160 .top,#g160 .buttons,#g160 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#g160 .top{justify-content:space-between;border-bottom:1px solid var(--hair);padding:0 0 17px}
+#g160 .tiny,#g160 label,#g160 summary{font:600 11px/1.6 system-ui;color:var(--sub);text-transform:uppercase;letter-spacing:.105em}
+#g160 .top .tiny{color:var(--mint)}
+#g160 h1{font:500 clamp(30px,3.3vw,47px)/1.12 Georgia,serif;margin:9px 0 3px;letter-spacing:-.025em}
+#g160 h2{font-size:18px;font-weight:580;letter-spacing:-.02em;line-height:1.4;color:var(--paper);margin:0 0 14px}
+#g160 button,#g160 .link,#g160 select,#g160 input{font:500 14px/1.4 system-ui;color:#c9e7e8;padding:9px 12px;background:#102837;border:1px solid #355364;border-radius:8px;text-transform:none;letter-spacing:normal;cursor:pointer;text-decoration:none;max-width:100%}
+#g160 select,#g160 input{width:100%;margin:5px 0 12px;min-height:40px}
+#g160 input{font:14px/1.3 monospace;cursor:text}
+#g160 .buttons>*{flex:1 1 auto}
+#g160 button:hover,#g160 .link:hover{border-color:#90fce1}
+#g160 button:disabled{opacity:.5;cursor:wait}
+#g160 button.em{color:#092a30;background:var(--mint);border-color:transparent;font-weight:650}
+#g160 .grid{display:grid;grid-template-columns:minmax(290px,1fr) minmax(405px,1.48fr) minmax(264px,.95fr);gap:14px;padding:19px 0 12px;align-items:start}
+#g160 .box{border:1px solid var(--hair);border-radius:15px;background:#0b1d2bde;padding:20px}
+#g160 .space{margin:16px 0 5px}
+#g160 .rule{padding-top:14px;margin-top:16px;border-top:1px solid var(--hair)}
+#g160 .mono,#g160 output{display:block;font:13px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+#g160 output{font-size:clamp(17px,1.4vw,22px);color:#8eead0;margin:6px 0;letter-spacing:-.025em}
+#g160 .dim,#g160 p{font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+#g160 #world{display:block;width:100%;height:auto;cursor:grab;touch-action:none}
+#g160 #plane{height:auto;width:100%;max-width:265px;display:block;margin:4px auto}
+#g160 .frame{padding:15px;text-align:center;background:radial-gradient(ellipse at 50% 40%,#173749 0%,#091928 75%);border-color:#284859}
+#g160 .notes{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px;padding:13px 0 18px}
+#g160 .notes div{padding:0 15px;border-left:2px solid #356576}
+#g160 #token160{display:flex;font:bold 24px/1.4 monospace;gap:8px;justify-content:center}
+#g160 .stat{font-size:19px;font-weight:600;color:var(--paper);letter-spacing:-.02em}
+#g160 details{margin-top:14px}#g160 summary{cursor:pointer;color:var(--mint)}
+#g160 .steps{margin-top:10px} #g160 #err160{color:#ffbf85}
+#g160 #threads{padding:7px 0;text-align:left}
+#g160 .reading{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+#g160 .reading span{border-bottom:2px solid #86cfc3;padding:4px 0;text-align:center}
+#g160 .reading span:nth-child(2){border-color:#c39af1}
+#g160 .reading span:nth-child(3){border-color:#efb77a}
+#g160 :focus-visible{outline:3px solid #ffe592;outline-offset:2px}
+@media(max-width:1040px){#g160 .grid{grid-template-columns:1fr 1.35fr}#g160 .port{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:20px}}
+@media(max-width:720px){#g160{padding:16px 12px}#g160 .grid,#g160 .notes,#g160 .port{display:grid;grid-template-columns:1fr;gap:12px}#g160 .box{padding:14px}#g160 .frame{padding:8px}#g160 .top{gap:14px}#g160 .top .buttons{width:100%}}
+</style>
+<div class="top"><div><div class="tiny">AuraOS &nbsp; / &nbsp; EVE 160 &nbsp; / &nbsp; Local edition</div><h1>Garden Score Player</h1><p>Offline · No catalogue required · Six fixed anchors</p></div>
+<div class="buttons"><button id="binary160">Save binary</button><button id="save160" class="em">Save JSON</button><button id="open160">Open score</button><input id="load160" hidden type="file" accept=".json,.g16"></div></div>
+<div class="grid">
+<div class="box"><h2>Perform a score</h2>
+<label>Instrument<select id="kind160"><option value="selected">Three parts · 84 bytes</option></select></label>
+<div id="locator160" hidden><label>Row · starting at zero<input id="row160" value="689955" inputmode="numeric"></label></div>
+<label>Temporal position n<input id="n160" value="1200" inputmode="numeric"></label>
+<div class="buttons"><button id="zero160">0</button><button id="jump160">27</button><button id="max160">i64 max</button><button class="em" id="play160">Play</button></div>
+<div class="space tiny" id="title160">Accumulated consequence</div>
+<output id="value160" aria-live="polite">Opening the score…</output>
+<div class="mono dim" id="lane160"></div><div id="res160" class="reading"></div><div class="dim" id="detail160"></div>
+<div id="err160" role="status"></div>
+<div class="rule"><div class="tiny">Score in use</div><div class="mono" id="stats160"></div><details><summary>Show the relationships</summary><div id="parents160" class="mono steps"></div></details></div>
+</div>
+<div class="box frame"><div class="tiny">Six-cross Cipher12 &nbsp; / &nbsp; Triple torus &nbsp; / &nbsp; K27</div>
+<canvas id="world" width="1100" height="926" aria-label="Six fixed cross centers around a nested torus and a K27 cube"></canvas>
+<div id="orientation160" class="mono"></div><p>Drag to orbit the view. Turn the inner frame without moving the six face centers.</p>
+<div class="buttons steps"><button id="turnX">X +90°</button><button id="turnY">Y +90°</button><button id="turnZ">Z +90°</button><button id="turnFull">360°</button><button id="home160">Reset</button></div>
+<div class="rule" id="threads"></div></div>
+<div class="box port"><div>
+<h2>Follow a contact</h2>
+<label>Torus<select id="tor160"><option>Micro · Self</option><option>Meso · Other</option><option selected>Macro · Environment</option></select></label>
+<div class="row"><label style="flex:1">Pole<select id="pole160"></select></label><label style="flex:1">Arm<select id="arm160"></select></label></div>
+<div id="token160"></div><div class="dim" id="port160"></div>
+</div><div>
+<canvas width="560" height="392" id="plane" aria-label="Helical six by six grid and the selected algebraic glyph"></canvas>
+<div id="seek160" class="mono"></div>
+<div class="buttons steps"><button id="back160">← Step</button><button id="step160">Step →</button><button id="edge160">Seam</button></div>
+<p class="steps">The right arm colors the letter. Each digit has its own channel. A step past the last cell returns to the first.</p>
+</div></div>
+</div>
+<div class="notes">
+<div><div class="tiny">Witnessed return</div><div id="log160" class="mono"></div><button class="steps" id="return160">Save local returns</button></div>
+<div><div class="tiny">Portable score</div>
+<div id="size160" class="mono"></div><button id="example160" class="steps">Restore example</button></div>
+<div><div class="tiny">Bring your own score</div><p>Open a Garden score in JSON or G1 format. Binary preserves the mathematics. Keep the original JSON for source addresses. Local returns can be saved separately.</p></div></div></section>
+<script type="module">
+const I64_MAX = (1n << 63n) - 1n;
+const I64_MIN = -(1n << 63n);
+const MAX_MODULUS = 100000n;
+
+/* ---------- 1. Exact Binomial-Basis & Number-Theoretic Algebra ---------- */
+const canon = (v) => {
+  const out = v.slice();
+  while (out.length > 1 && out[out.length - 1] === 0n) out.pop();
+  return out;
+};
+
+const lawKey = (c, m = 0n) => `${canon(c).map(String).join(',')}|${BigInt(m).toString()}`;
+
+function combBig(n, k) {
+  if (k < 0n || k > n) return 0n;
+  const r = k < (n - k) ? k : (n - k);
+  let res = 1n;
+  for (let i = 1n; i <= r; i++) res = (res * (n - i + 1n)) / i;
+  return res;
+}
+
+function combSigned(n, k) {
+  if (k < 0n) return 0n;
+  if (k === 0n) return 1n;
+  let num = 1n, den = 1n;
+  for (let i = 0n; i < k; i++) { num *= (n - i); den *= (i + 1n); }
+  return num / den;
+}
+
+function addPoly(a, b, sign = 1n) {
+  const n = Math.max(a.length, b.length);
+  const out = new Array(n);
+  for (let i = 0; i < n; i++) out[i] = (a[i] ?? 0n) + sign * (b[i] ?? 0n);
+  return canon(out);
+}
+
+function scalePoly(a, k) {
+  return canon(a.map(v => v * k));
+}
+
+function mulPoly(a, b) {
+  const out = new Array(a.length + b.length - 1).fill(0n);
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === 0n) continue;
+    for (let j = 0; j < b.length; j++) {
+      if (b[j] === 0n) continue;
+      for (let k = Math.max(i, j); k <= i + j; k++) {
+        out[k] += a[i] * b[j] * combBig(BigInt(k), BigInt(i)) * combBig(BigInt(i), BigInt(k - j));
+      }
+    }
+  }
+  return canon(out);
+}
+
+function prefixExclusive(c) { return canon([0n, ...c]); }
+
+function shiftPolySigned(c, tBig) {
+  const out = new Array(c.length).fill(0n);
+  for (let i = 0; i < c.length; i++) {
+    const ci = c[i];
+    if (ci === 0n) continue;
+    for (let j = 0; j <= i; j++) out[j] += ci * combSigned(tBig, BigInt(i - j));
+  }
+  return canon(out);
+}
+
+function spanPoly(c, lenBig, mBig = 0n) {
+  // sum_{j=0}^{len-1} P(n + j) = F(n + len) - F(n), where F = prefixExclusive(c)
+  const F = prefixExclusive(c);
+  const Fsh = shiftPolySigned(F, lenBig);
+  let diff = addPoly(Fsh, F, -1n);
+  if (mBig > 0n) diff = canon(diff.map(v => ((v % mBig) + mBig) % mBig));
+  return diff;
+}
+
+function evalLawBig(cBig, mBig, n) {
+  if (n < 0n) throw new Error('n must be >= 0');
+  let acc = 0n, binom = 1n;
+  for (let i = 0; i < cBig.length; i++) {
+    acc += cBig[i] * binom;
+    binom = (binom * (n - BigInt(i))) / BigInt(i + 1);
+  }
+  return mBig > 0n ? ((acc % mBig) + mBig) % mBig : acc;
+}
+
+function gcdBig(a, b) {
+  let x = a < 0n ? -a : a, y = b < 0n ? -b : b;
+  while (y !== 0n) { const t = x % y; x = y; y = t; }
+  return x;
+}
+const lcmBig = (a, b) => (a === 0n || b === 0n) ? 0n : (a / gcdBig(a, b)) * b;
+
+function extGcd(a, b) {
+  let oldR = a, r = b, oldS = 1n, s = 0n, oldT = 0n, t = 1n;
+  while (r !== 0n) {
+    const q = oldR / r;
+    [oldR, r] = [r, oldR - q * r];
+    [oldS, s] = [s, oldS - q * s];
+    [oldT, t] = [t, oldT - q * t];
+  }
+  return { g: oldR, x: oldS, y: oldT };
+}
+
+function crtCombine(r1, m1, r2, m2) {
+  const { g, x } = extGcd(m1, m2);
+  if (g !== 1n) throw new Error('CRT requires coprime moduli');
+  const M = m1 * m2;
+  const k = (((r2 - r1) * x) % m2 + m2) % m2;
+  return (((r1 + m1 * k) % M) + M) % M;
+}
+
+function exactLeastPeriod(cBig, mBig) {
+  const cc = canon(cBig);
+  if (mBig <= 1n || cc.length <= 1) return 1n;
+  const deg = cc.length - 1;
+  if (deg === 2 && cc[0] === 0n && cc[1] === 1n && cc[2] === 1n) {
+    return (mBig % 2n === 1n) ? mBig : 2n * mBig;
+  }
+  let L = 1n;
+  for (let k = 2n; k <= BigInt(deg); k++) L = lcmBig(L, k);
+  const bound = Number(mBig * L);
+  if (!Number.isSafeInteger(bound)) throw new Error('HOLD_PERIOD_BOUND');
+  const divs = [];
+  for (let i = 1; i * i <= bound; i++) {
+    if (bound % i === 0) { divs.push(i); if (i * i !== bound) divs.push(bound / i); }
+  }
+  divs.sort((a, b) => a - b);
+  for (const pNum of divs) {
+    const p = BigInt(pNum);
+    const sh = shiftPolySigned(cc, p);
+    let ok = true;
+    const len = Math.max(cc.length, sh.length);
+    for (let i = 0; i < len; i++) {
+      if (((sh[i] ?? 0n) - (cc[i] ?? 0n)) % mBig !== 0n) { ok = false; break; }
+    }
+    if (ok) return p;
+  }
+  throw new Error('HOLD_PERIOD_NOT_FOUND');
+}
+
+/* ---------- 2. Zero-Import WebAssembly 1.0 MVP i64 Compiler (Meso159 Core) ---------- */
+const OP64 = {
+  LOCAL_GET: 0x20, LOCAL_SET: 0x21, LOCAL_TEE: 0x22,
+  I64_CONST: 0x42, I64_ADD: 0x7c, I64_SUB: 0x7d,
+  I64_MUL: 0x7e, I64_DIV_S: 0x7f, I64_REM_S: 0x81, END: 0x0b,
+};
+
+function encodeULEB128(n) {
+  const out = []; let v = n >>> 0;
+  do { let b = v & 0x7f; v >>>= 7; if (v !== 0) b |= 0x80; out.push(b); } while (v !== 0);
+  return out;
+}
+function encodeSLEB128Big(val) {
+  const out = []; let v = BigInt(val), more = true;
+  while (more) {
+    let b = Number(v & 0x7fn); v >>= 7n;
+    if ((v === 0n && (b & 0x40) === 0) || (v === -1n && (b & 0x40) !== 0)) more = false;
+    else b |= 0x80;
+    out.push(b);
+  }
+  return out;
+}
+function assembleWasmI64(instructions, extraLocals = 0) {
+  const sec = (id, p) => [id, ...encodeULEB128(p.length), ...p];
+  const typeP = [0x01, 0x60, 0x01, 0x7e, 0x01, 0x7e];
+  const funcP = [0x01, 0x00];
+  const expP = [0x01, 0x03, 0x72, 0x75, 0x6e, 0x00, 0x00];
+  const body = extraLocals > 0 ? [0x01, ...encodeULEB128(extraLocals), 0x7e] : [0x00];
+  for (const ins of instructions) {
+    body.push(ins[0]);
+    if (ins[0] === OP64.LOCAL_GET || ins[0] === OP64.LOCAL_SET || ins[0] === OP64.LOCAL_TEE) {
+      body.push(...encodeULEB128(ins[1]));
+    } else if (ins[0] === OP64.I64_CONST) {
+      body.push(...encodeSLEB128Big(ins[1]));
+    }
+  }
+  body.push(OP64.END);
+  return new Uint8Array([
+    0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00,
+    ...sec(0x01, typeP), ...sec(0x03, funcP), ...sec(0x07, expP),
+    ...sec(0x0a, [0x01, ...encodeULEB128(body.length), ...body]),
+  ]);
+}
+
+function emitI64Ops(cBig, mBig) {
+  const cc = canon(cBig);
+  if (cc.length > 5) throw new Error(`Degree > 4 unsupported: ${cc.length - 1}`);
+  const c0 = cc[0] ?? 0n, c1 = cc[1] ?? 0n, c2 = cc[2] ?? 0n, c3 = cc[3] ?? 0n, c4 = cc[4] ?? 0n;
+
+  if (mBig > 0n && cc.length === 3 && c0 === 0n && c1 === 1n && c2 === 1n) {
+    const P = (mBig % 2n === 1n) ? mBig : 2n * mBig;
+    return {
+      ops: [
+        [OP64.LOCAL_GET, 0], [OP64.I64_CONST, P], [OP64.I64_REM_S], [OP64.LOCAL_TEE, 1],
+        [OP64.LOCAL_GET, 1], [OP64.I64_CONST, 1n], [OP64.I64_ADD], [OP64.I64_MUL],
+        [OP64.I64_CONST, 2n], [OP64.I64_DIV_S], [OP64.I64_CONST, mBig], [OP64.I64_REM_S],
+      ],
+      extraLocals: 1, schema: 'S_tri_mod', period: P,
+    };
+  }
+
+  const ops = [];
+  let nextLocal = 1, varIdx = 0, period = 0n;
+  if (mBig > 0n) {
+    period = exactLeastPeriod(cc, mBig);
+    varIdx = nextLocal++;
+    ops.push([OP64.LOCAL_GET, 0], [OP64.I64_CONST, period], [OP64.I64_REM_S], [OP64.LOCAL_SET, varIdx]);
+  }
+  const needT2 = (c2 !== 0n || c3 !== 0n || c4 !== 0n);
+  const needT3 = (c3 !== 0n || c4 !== 0n);
+  const t2Idx = needT2 ? nextLocal++ : -1;
+  const t3Idx = needT3 ? nextLocal++ : -1;
+  if (needT2) {
+    ops.push(
+      [OP64.LOCAL_GET, varIdx], [OP64.LOCAL_GET, varIdx], [OP64.I64_CONST, 1n], [OP64.I64_SUB],
+      [OP64.I64_MUL], [OP64.I64_CONST, 2n], [OP64.I64_DIV_S], [OP64.LOCAL_SET, t2Idx]
+    );
+  }
+  if (needT3) {
+    ops.push(
+      [OP64.LOCAL_GET, t2Idx], [OP64.LOCAL_GET, varIdx], [OP64.I64_CONST, 2n], [OP64.I64_SUB],
+      [OP64.I64_MUL], [OP64.I64_CONST, 3n], [OP64.I64_DIV_S], [OP64.LOCAL_SET, t3Idx]
+    );
+  }
+  let terms = 0;
+  const pushTerm = (fn) => { fn(); terms++; if (terms > 1) ops.push([OP64.I64_ADD]); };
+  if (c0 !== 0n) pushTerm(() => ops.push([OP64.I64_CONST, c0]));
+  if (c1 !== 0n) pushTerm(() => { ops.push([OP64.LOCAL_GET, varIdx]); if (c1 !== 1n) ops.push([OP64.I64_CONST, c1], [OP64.I64_MUL]); });
+  if (c2 !== 0n) pushTerm(() => { ops.push([OP64.LOCAL_GET, t2Idx]); if (c2 !== 1n) ops.push([OP64.I64_CONST, c2], [OP64.I64_MUL]); });
+  if (c3 !== 0n) pushTerm(() => { ops.push([OP64.LOCAL_GET, t3Idx]); if (c3 !== 1n) ops.push([OP64.I64_CONST, c3], [OP64.I64_MUL]); });
+  if (c4 !== 0n) {
+    pushTerm(() => {
+      ops.push(
+        [OP64.LOCAL_GET, t3Idx], [OP64.LOCAL_GET, varIdx], [OP64.I64_CONST, 3n], [OP64.I64_SUB],
+        [OP64.I64_MUL], [OP64.I64_CONST, 4n], [OP64.I64_DIV_S]
+      );
+      if (c4 !== 1n) ops.push([OP64.I64_CONST, c4], [OP64.I64_MUL]);
+    });
+  }
+  if (terms === 0) ops.push([OP64.I64_CONST, 0n]);
+  if (mBig > 0n) ops.push([OP64.I64_CONST, mBig], [OP64.I64_REM_S]);
+  const schema = mBig > 0n
+    ? 'S_poly_mod'
+    : (cc.length <= 3 && c0 === 0n ? 'S_quad_poly' : (cc.length <= 4 ? 'S_cubic_poly' : 'S_quartic_poly'));
+  return { ops, extraLocals: nextLocal - 1, schema, period };
+}
+
+function execI64Exact(ops, extraLocals, n) {
+  const st = [], locals = [n, ...new Array(extraLocals).fill(0n)];
+  let overflow = false;
+  const chk = (v) => { if (v < I64_MIN || v > I64_MAX) overflow = true; };
+  chk(n);
+  for (const [op, arg] of ops) {
+    let y;
+    if (op === OP64.LOCAL_GET) { st.push(locals[arg]); continue; }
+    if (op === OP64.LOCAL_SET) { locals[arg] = st.pop(); continue; }
+    if (op === OP64.LOCAL_TEE) { locals[arg] = st[st.length - 1]; continue; }
+    if (op === OP64.I64_CONST) { y = BigInt(arg); chk(y); st.push(y); continue; }
+    const b = st.pop(), a = st.pop();
+    if (op === OP64.I64_ADD) y = a + b;
+    else if (op === OP64.I64_SUB) y = a - b;
+    else if (op === OP64.I64_MUL) y = a * b;
+    else if (op === OP64.I64_DIV_S) y = a / b;
+    else if (op === OP64.I64_REM_S) y = a % b;
+    chk(y); st.push(y);
+  }
+  return { value: st[0], overflow };
+}
+
+function maxSafeI64N(ops, extraLocals, schema, period) {
+  if ((schema === 'S_tri_mod' || schema === 'S_poly_mod') && period > 0n) {
+    return execI64Exact(ops, extraLocals, period - 1n).overflow ? -1n : I64_MAX;
+  }
+  if (execI64Exact(ops, extraLocals, 0n).overflow) return -1n;
+  let lo = 0n, hi = 1n;
+  while (hi < I64_MAX && !execI64Exact(ops, extraLocals, hi).overflow) {
+    lo = hi;
+    hi = hi > (I64_MAX >> 1n) ? I64_MAX : (hi << 1n);
+  }
+  if (!execI64Exact(ops, extraLocals, I64_MAX).overflow) return I64_MAX;
+  while (lo < hi) {
+    const mid = lo + ((hi - lo + 1n) >> 1n);
+    if (execI64Exact(ops, extraLocals, mid).overflow) hi = mid - 1n;
+    else lo = mid;
+  }
+  return lo;
+}
+
+function compileLawI64(cBig, mBig) {
+  const { ops, extraLocals, schema, period } = emitI64Ops(cBig, mBig);
+  const safe64 = maxSafeI64N(ops, extraLocals, schema, period);
+  if (safe64 < 0n) throw new Error('HOLD_I64_UNSAFE_AT_ZERO');
+  const bytes = assembleWasmI64(ops, extraLocals);
+  const mod = new WebAssembly.Module(bytes);
+  if (WebAssembly.Module.imports(mod).length !== 0) throw new Error('HOLD_NONZERO_IMPORTS');
+  const inst = new WebAssembly.Instance(mod, {});
+  return { fn: inst.exports.run, bytes, schema, period, safe64 };
+}
+
+async function sha256Hex(u8) {
+  const buf = await crypto.subtle.digest('SHA-256', u8);
+  return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+}
+
+
+const SP={"anchors":{"+X":22,"+Y":16,"+Z":14,"-X":4,"-Y":10,"-Z":12},"authority":"NONE","center":13,"geometry":{"+X":["+Y","+Z","+X"],"+Y":["+Z","+X","+Y"],"+Z":["+X","+Y","+Z"],"-X":["-Y","+Z","-X"],"-Y":["-Z","+X","-Y"],"-Z":["-X","+Y","-Z"]},"glyph":{"pairs":15,"record_bytes":48,"records":64,"sha":"495fec9cd1428ae75d526040bbea796433727488ad7b022c1bc23b41321efdde","triples":20,"upper":[1,0,1,0,0,0,1,0,1]},"helix":[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[0,3],[1,3],[2,3],[3,3],[4,3],[5,3],[0,4],[1,4],[2,4],[3,4],[4,4],[5,4],[0,5],[1,5],[2,5],[3,5],[4,5],[5,5]],"positions":1492992,"rotation":{"next":[[1,2,3,43,45,42],[4,5,6,0,9,35],[6,7,8,29,0,5],[9,6,10,8,33,0],[11,12,13,1,15,20],[13,14,2,42,1,12],[15,13,16,2,3,1],[16,17,18,14,2,13],[3,16,19,18,43,2],[20,1,15,3,21,45],[21,15,22,16,19,3],[23,24,25,4,27,30],[25,26,5,35,4,24],[27,25,7,5,6,4],[7,28,29,26,5,25],[30,4,27,6,10,9],[10,27,31,7,8,6],[31,23,28,25,7,27],[8,31,32,28,29,7],[33,10,34,31,32,8],[24,35,4,9,30,36],[36,9,30,10,34,33],[34,30,23,27,31,10],[37,38,39,11,17,22],[39,40,12,20,11,38],[17,39,14,12,13,11],[14,41,42,40,12,39],[22,11,17,13,16,15],[18,37,41,39,14,17],[2,18,43,41,42,14],[38,20,11,15,22,21],[19,22,37,17,18,16],[43,19,44,37,41,18],[45,3,21,19,44,43],[44,21,38,22,37,19],[12,42,1,45,20,40],[40,45,20,21,38,44],[32,34,46,23,28,31],[46,36,24,30,23,34],[28,46,26,24,25,23],[26,47,35,36,24,46],[29,32,47,46,26,28],[5,29,0,47,35,26],[0,8,33,32,47,29],[47,33,36,34,46,32],[35,0,9,33,36,47],[41,44,40,38,39,37],[42,43,45,44,40,41]],"pairs":[[0,23],[1,37],[2,38],[3,39],[4,32],[5,34],[6,46],[7,36],[8,24],[9,28],[10,26],[11,43],[12,19],[13,44],[14,21],[15,41],[16,40],[17,45],[18,20],[22,42],[25,33],[27,47],[29,30],[31,35]],"q":[[1,0,0,0],[1,1,0,0],[1,0,1,0],[1,0,0,1],[0,1,0,0],[1,1,1,-1],[1,1,1,1],[0,0,1,0],[1,-1,1,1],[1,1,-1,1],[0,0,0,1],[-1,1,0,0],[0,1,0,-1],[0,1,1,0],[0,0,1,-1],[0,1,0,1],[0,0,1,1],[-1,0,1,0],[0,-1,1,0],[0,-1,0,1],[0,1,-1,0],[0,0,-1,1],[-1,0,0,1],[-1,0,0,0],[-1,1,-1,-1],[-1,1,1,-1],[0,0,0,-1],[-1,1,1,1],[-1,-1,1,-1],[1,-1,1,-1],[-1,1,-1,1],[-1,-1,1,1],[0,-1,0,0],[1,-1,-1,1],[-1,-1,-1,1],[1,1,-1,-1],[0,0,-1,0],[-1,-1,0,0],[-1,0,-1,0],[-1,0,0,-1],[0,0,-1,-1],[0,-1,0,-1],[1,0,0,-1],[1,-1,0,0],[0,-1,-1,0],[1,0,-1,0],[-1,-1,-1,-1],[1,-1,-1,-1]]},"schema":"Garden160.six-cross.v1","shared_writes":0,"tickets":"71502a565e3b9ddcd8929dfe9507db361443de6cbaacb7d502c803012285096f","views":[[0,"+X","right","T","6599DB","6599DB",["Red","Green","Blue","Cyan","Magenta","Yellow"],"diagonal","+Y",22,[4,3,2,5,1,0,3,1,5,0,4,2,2,3,1,5,4,0,2,5,4,3,0,1],[21,0,35,7,14,28,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[0,"+X","above","T","6599DB","B8DA62",["Red","Green","Blue","Cyan","Magenta","Yellow"],"vertical","+Z",22,[0,3,5,4,1,2,3,1,2,5,0,4,2,5,4,1,0,3,5,0,1,3,2,4],[6,30,24,0,18,12,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[0,"+X","left","T","6599DB","4FDBC2",["Red","Green","Blue","Cyan","Magenta","Yellow"],"counter","-Y",22,[1,3,5,0,2,4,3,5,1,4,0,2,5,1,4,3,0,2,3,2,5,4,1,0],[25,20,5,10,30,15,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[0,"+X","below","T","6599DB","BD85FA",["Red","Green","Blue","Cyan","Magenta","Yellow"],"horizontal","-Z",22,[1,5,4,0,3,2,2,1,0,3,4,5,3,0,5,2,1,4,4,2,3,0,1,5],[0,4,5,3,2,1,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[0,"+X","in","T","6599DB","EFBC59",["Red","Green","Blue","Cyan","Magenta","Yellow"],"stagger","E",22,[2,1,0,3,5,4,4,1,5,3,2,0,3,4,0,1,2,5,1,0,4,5,2,3],[0,27,19,8,16,35,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[0,"+X","out","T","6599DB","FF787D",["Red","Green","Blue","Cyan","Magenta","Yellow"],"shuffle","external",22,[1,2,5,3,4,0,4,1,5,3,2,0,0,4,2,3,5,1,4,1,5,0,2,3],[14,17,9,28,0,25,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]],[0,"-X","right","a","5EDCB5","5EDCB5",["Red","Green","Blue","Cyan","Magenta","Yellow"],"diagonal","-Y",4,[0,4,3,5,2,1,4,3,2,1,5,0,0,2,5,4,1,3,1,5,0,3,4,2],[7,14,35,21,0,28,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[0,"-X","above","a","5EDCB5","17B8EB",["Red","Green","Blue","Cyan","Magenta","Yellow"],"vertical","+Z",4,[3,4,2,5,0,1,4,5,0,1,2,3,2,0,5,4,3,1,0,3,2,1,5,4],[18,24,12,30,0,6,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[0,"-X","left","a","5EDCB5","C7E686",["Red","Green","Blue","Cyan","Magenta","Yellow"],"counter","+Y",4,[2,4,3,1,5,0,0,5,2,4,1,3,0,5,2,1,4,3,1,2,3,5,0,4],[25,15,10,5,20,30,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[0,"-X","below","a","5EDCB5","E793D4",["Red","Green","Blue","Cyan","Magenta","Yellow"],"horizontal","-Z",4,[5,4,0,1,3,2,0,3,5,2,1,4,0,1,3,5,4,2,1,4,2,0,3,5],[4,3,5,1,0,2,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[0,"-X","in","a","5EDCB5","FB965C",["Red","Green","Blue","Cyan","Magenta","Yellow"],"stagger","E",4,[0,2,3,1,4,5,0,2,3,4,5,1,1,0,3,4,2,5,0,1,4,2,3,5],[16,8,27,35,0,19,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[0,"-X","out","a","5EDCB5","8B8AFD",["Red","Green","Blue","Cyan","Magenta","Yellow"],"shuffle","external",4,[3,5,4,1,2,0,2,0,4,5,3,1,1,4,0,2,3,5,1,0,2,5,4,3],[28,25,9,14,17,0,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]],[0,"+Y","right","q","DD8E64","DD8E64",["Red","Green","Blue","Cyan","Magenta","Yellow"],"diagonal","+Z",16,[0,2,3,1,4,5,3,2,4,5,1,0,0,1,3,2,5,4,3,2,5,0,1,4],[0,35,14,21,28,7,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[0,"+Y","above","q","DD8E64","72AFFA",["Red","Green","Blue","Cyan","Magenta","Yellow"],"vertical","+X",16,[0,3,5,1,4,2,3,0,4,2,5,1,3,4,0,1,2,5,1,2,0,3,5,4],[18,24,30,0,6,12,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[0,"+Y","left","q","DD8E64","68E0AF",["Red","Green","Blue","Cyan","Magenta","Yellow"],"counter","-Z",16,[2,4,3,0,1,5,2,4,3,1,5,0,5,4,3,1,0,2,5,2,3,0,4,1],[15,20,25,30,5,10,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[0,"+Y","below","q","DD8E64","CE8CF8",["Red","Green","Blue","Cyan","Magenta","Yellow"],"horizontal","-X",16,[0,3,2,1,5,4,0,2,4,3,5,1,5,2,1,0,4,3,0,3,1,2,4,5],[4,3,1,2,5,0,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[0,"+Y","in","q","DD8E64","A5CBFF",["Red","Green","Blue","Cyan","Magenta","Yellow"],"stagger","E",16,[5,1,2,0,4,3,4,0,1,2,5,3,0,2,3,1,5,4,5,0,2,4,1,3],[0,19,35,8,27,16,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[0,"+Y","out","q","DD8E64","F4D06F",["Red","Green","Blue","Cyan","Magenta","Yellow"],"shuffle","external",16,[2,3,0,4,5,1,2,5,0,4,1,3,3,0,5,1,2,4,3,2,1,5,0,4],[17,0,28,14,9,25,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]],[0,"-Y","right","R","FF9278","FF9278",["Red","Green","Blue","Cyan","Magenta","Yellow"],"diagonal","-Z",10,[2,5,0,3,4,1,4,5,1,3,0,2,3,0,5,4,2,1,3,2,5,1,0,4],[28,7,35,21,14,0,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[0,"-Y","above","R","FF9278","DA964C",["Red","Green","Blue","Cyan","Magenta","Yellow"],"vertical","+X",10,[5,3,2,1,4,0,0,5,1,4,2,3,3,2,1,0,5,4,1,2,5,0,3,4],[24,6,0,12,30,18,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[0,"-Y","left","R","FF9278","75A3CF",["Red","Green","Blue","Cyan","Magenta","Yellow"],"counter","+Z",10,[0,1,3,2,5,4,4,5,2,3,1,0,3,4,1,2,5,0,3,2,5,0,1,4],[30,25,20,15,10,5,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[0,"-Y","below","R","FF9278","B79BFF",["Red","Green","Blue","Cyan","Magenta","Yellow"],"horizontal","-X",10,[5,3,2,0,1,4,1,0,4,3,5,2,1,5,4,2,3,0,5,3,1,2,0,4],[3,5,1,0,4,2,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[0,"-Y","in","R","FF9278","7EC88F",["Red","Green","Blue","Cyan","Magenta","Yellow"],"stagger","E",10,[3,1,0,2,4,5,2,1,5,4,0,3,1,0,2,5,3,4,2,4,3,0,5,1],[35,27,0,8,16,19,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[0,"-Y","out","R","FF9278","F4C473",["Red","Green","Blue","Cyan","Magenta","Yellow"],"shuffle","external",10,[4,2,3,5,0,1,5,4,2,0,3,1,3,5,4,1,2,0,5,0,1,4,2,3],[28,25,17,9,0,14,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]],[0,"+Z","right","K","3A7F2C","3A7F2C",["Red","Green","Blue","Cyan","Magenta","Yellow"],"diagonal","+X",14,[2,3,5,1,0,4,0,4,1,5,2,3,1,4,0,5,3,2,4,5,0,1,3,2],[28,7,14,0,21,35,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[0,"+Z","above","K","3A7F2C","6EE7B7",["Red","Green","Blue","Cyan","Magenta","Yellow"],"vertical","+Y",14,[1,3,5,2,0,4,3,4,1,0,2,5,0,4,3,2,5,1,4,1,3,5,0,2],[18,30,24,0,6,12,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[0,"+Z","left","K","3A7F2C","B49AFF",["Red","Green","Blue","Cyan","Magenta","Yellow"],"counter","-X",14,[1,0,2,4,3,5,1,0,5,2,4,3,0,4,1,3,5,2,1,3,0,2,5,4],[15,5,10,25,30,20,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[0,"+Z","below","K","3A7F2C","F7BB72",["Red","Green","Blue","Cyan","Magenta","Yellow"],"horizontal","-Y",14,[0,5,3,2,1,4,1,4,2,0,5,3,3,4,5,0,2,1,2,5,1,3,4,0],[0,2,5,4,1,3,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[0,"+Z","in","K","3A7F2C","4CC9F0",["Red","Green","Blue","Cyan","Magenta","Yellow"],"stagger","E",14,[1,3,2,4,5,0,0,2,4,1,3,5,0,3,2,5,1,4,4,5,3,0,2,1],[35,8,16,0,19,27,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[0,"+Z","out","K","3A7F2C","FE8392",["Red","Green","Blue","Cyan","Magenta","Yellow"],"shuffle","external",14,[4,0,3,2,5,1,5,1,0,3,2,4,4,0,1,3,2,5,1,3,2,0,5,4],[14,25,0,9,17,28,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]],[0,"-Z","right","B","AC99FF","AC99FF",["Red","Green","Blue","Cyan","Magenta","Yellow"],"diagonal","-X",12,[3,5,2,4,0,1,3,4,0,2,5,1,0,5,1,4,3,2,4,0,3,2,5,1],[35,14,0,21,28,7,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[0,"-Z","above","B","AC99FF","DFF195",["Red","Green","Blue","Cyan","Magenta","Yellow"],"vertical","+Y",12,[1,3,2,0,4,5,2,5,4,0,3,1,1,5,2,3,0,4,4,1,2,3,0,5],[18,24,0,30,12,6,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[0,"-Z","left","B","AC99FF","66BCF3",["Red","Green","Blue","Cyan","Magenta","Yellow"],"counter","+X",12,[0,3,1,5,4,2,2,3,1,0,4,5,4,0,3,2,5,1,2,4,0,5,3,1],[10,30,20,5,25,15,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[0,"-Z","below","B","AC99FF","E98797",["Red","Green","Blue","Cyan","Magenta","Yellow"],"horizontal","-Y",12,[5,3,4,2,0,1,3,5,4,2,1,0,4,3,0,5,2,1,0,5,4,2,3,1],[3,2,4,5,1,0,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[0,"-Z","in","B","AC99FF","C69ADF",["Red","Green","Blue","Cyan","Magenta","Yellow"],"stagger","E",12,[2,1,4,0,3,5,4,3,2,5,1,0,5,2,0,4,1,3,1,5,4,3,2,0],[19,0,27,35,8,16,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[0,"-Z","out","B","AC99FF","79CEDA",["Red","Green","Blue","Cyan","Magenta","Yellow"],"shuffle","external",12,[2,3,4,1,0,5,4,5,1,3,2,0,1,5,2,4,3,0,4,1,3,5,2,0],[0,17,28,25,9,14,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]],[1,"+X","right","a","96067C","96067C",["Green","Red","Cyan","Blue","Yellow","Magenta"],"diagonal","+Y",22,[1,3,0,5,2,4,2,5,3,4,0,1,4,3,2,5,1,0,5,1,4,3,0,2],[28,0,7,21,35,14,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[1,"+X","above","a","96067C","E94703",["Green","Red","Magenta","Cyan","Blue","Yellow"],"vertical","+Z",22,[0,2,3,1,4,5,5,4,1,3,0,2,0,1,2,3,5,4,2,5,4,1,3,0],[12,0,6,30,18,24,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[1,"+X","left","a","96067C","804863",["Green","Red","Yellow","Cyan","Magenta","Blue"],"counter","-Y",22,[4,5,2,3,1,0,3,0,5,2,4,1,4,5,0,3,2,1,5,3,0,4,2,1],[25,20,15,5,30,10,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[1,"+X","below","a","96067C","EDF29B",["Green","Blue","Red","Yellow","Cyan","Magenta"],"horizontal","-Z",22,[1,4,0,3,5,2,3,2,0,1,4,5,0,4,3,1,2,5,4,1,0,5,3,2],[4,1,5,2,0,3,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[1,"+X","in","a","96067C","2028FA",["Green","Blue","Cyan","Yellow","Magenta","Red"],"stagger","E",22,[4,3,1,5,2,0,3,1,0,2,5,4,3,5,0,1,4,2,1,0,2,5,4,3],[19,0,16,27,35,8,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[1,"+X","out","a","96067C","2FE51E",["Green","Blue","Yellow","Red","Cyan","Magenta"],"shuffle","external",22,[1,3,2,5,0,4,2,0,5,4,1,3,2,3,0,4,5,1,1,2,0,5,4,3],[25,14,28,9,17,0,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]],[1,"-X","right","h","8F4956","8F4956",["Green","Blue","Magenta","Cyan","Red","Yellow"],"diagonal","-Y",4,[1,0,5,3,2,4,3,5,4,2,0,1,5,4,3,0,1,2,4,5,2,0,1,3],[7,35,0,28,21,14,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[1,"-X","above","h","8F4956","48258C",["Green","Blue","Yellow","Cyan","Magenta","Red"],"vertical","+Z",4,[2,3,4,5,1,0,5,2,4,3,1,0,4,5,3,2,0,1,5,0,4,3,2,1],[24,0,18,12,6,30,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[1,"-X","left","h","8F4956","F85327",["Green","Cyan","Red","Yellow","Blue","Magenta"],"counter","+Y",4,[3,0,1,4,2,5,5,2,3,0,4,1,0,4,1,3,5,2,5,2,3,0,1,4],[15,5,10,30,25,20,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[1,"-X","below","h","8F4956","180075",["Green","Cyan","Blue","Yellow","Magenta","Red"],"horizontal","-Z",4,[3,1,0,2,5,4,2,5,4,1,0,3,1,2,0,3,5,4,2,0,3,4,1,5],[4,0,1,5,2,3,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[1,"-X","in","h","8F4956","2C02FD",["Green","Cyan","Yellow","Red","Blue","Magenta"],"stagger","E",4,[0,1,2,5,4,3,1,4,0,5,2,3,5,0,3,4,2,1,0,1,2,3,5,4],[0,35,19,27,8,16,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[1,"-X","out","h","8F4956","BBF79E",["Green","Magenta","Red","Blue","Yellow","Cyan"],"shuffle","external",4,[3,1,4,5,2,0,0,4,5,3,1,2,1,4,0,3,2,5,3,4,0,5,2,1],[28,25,14,0,17,9,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]],[1,"+Y","right","x","0DFB05","0DFB05",["Green","Cyan","Yellow","Blue","Magenta","Red"],"diagonal","+Z",16,[4,5,0,2,1,3,4,1,2,5,3,0,0,2,5,1,4,3,1,4,2,0,3,5],[21,0,14,28,7,35,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[1,"+Y","above","x","0DFB05","A31C9B",["Green","Magenta","Red","Yellow","Blue","Cyan"],"vertical","+X",16,[0,3,4,1,5,2,1,5,0,3,4,2,3,0,2,1,5,4,5,2,0,4,3,1],[6,18,24,12,0,30,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[1,"+Y","left","x","0DFB05","994D50",["Green","Magenta","Blue","Yellow","Cyan","Red"],"counter","-Z",16,[1,4,2,5,3,0,1,3,0,2,4,5,5,4,1,0,3,2,0,1,3,2,5,4],[10,15,5,25,30,20,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[1,"+Y","below","x","0DFB05","FEF999",["Green","Magenta","Yellow","Red","Blue","Cyan"],"horizontal","-X",16,[3,0,4,5,2,1,5,1,2,4,0,3,2,4,1,5,3,0,3,4,2,1,5,0],[2,3,0,5,1,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[1,"+Y","in","x","0DFB05","D638A0",["Green","Yellow","Red","Blue","Magenta","Cyan"],"stagger","E",16,[5,0,2,4,1,3,0,2,3,4,1,5,2,4,5,0,3,1,3,5,4,1,2,0],[19,0,16,27,35,8,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[1,"+Y","out","x","0DFB05","253D10",["Green","Yellow","Blue","Cyan","Red","Magenta"],"shuffle","external",16,[2,0,4,5,1,3,5,0,4,3,2,1,0,3,5,4,2,1,1,0,2,4,5,3],[28,17,9,0,14,25,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]],[1,"-Y","right","Y","2FFF19","2FFF19",["Green","Yellow","Red","Magenta","Blue","Cyan"],"diagonal","-Z",10,[5,4,0,1,2,3,0,1,3,4,5,2,1,2,0,3,5,4,1,0,3,2,5,4],[0,7,21,35,28,14,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[1,"-Y","above","Y","2FFF19","0B02ED",["Green","Yellow","Blue","Magenta","Cyan","Red"],"vertical","+X",10,[2,1,0,3,4,5,4,1,0,5,3,2,3,5,2,0,1,4,2,1,5,4,0,3],[18,12,30,24,0,6,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[1,"-Y","left","Y","2FFF19","A61070",["Green","Yellow","Magenta","Red","Blue","Cyan"],"counter","+Z",10,[5,2,1,3,4,0,2,1,0,4,3,5,5,3,0,2,4,1,4,3,2,5,1,0],[5,25,20,15,30,10,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[1,"-Y","below","Y","2FFF19","E808A0",["Blue","Red","Green","Cyan","Yellow","Magenta"],"horizontal","-X",10,[5,3,2,1,0,4,4,1,3,0,2,5,2,4,3,5,1,0,3,4,1,2,0,5],[1,5,2,4,3,0,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[1,"-Y","in","Y","2FFF19","AF3530",["Blue","Red","Cyan","Magenta","Green","Yellow"],"stagger","E",10,[5,2,3,1,0,4,4,1,0,5,3,2,1,0,4,3,2,5,5,0,4,3,2,1],[0,16,35,27,8,19,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[1,"-Y","out","Y","2FFF19","253114",["Blue","Red","Magenta","Cyan","Yellow","Green"],"shuffle","external",10,[4,2,5,3,0,1,0,1,5,2,3,4,2,5,1,4,0,3,1,0,2,5,3,4],[9,17,14,0,25,28,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]],[1,"+Z","right","R","6AEBCD","6AEBCD",["Blue","Red","Cyan","Yellow","Magenta","Green"],"diagonal","+X",14,[0,2,3,1,4,5,0,5,2,3,4,1,3,5,4,1,0,2,3,1,5,4,2,0],[0,35,21,7,28,14,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[1,"+Z","above","R","6AEBCD","9F5458",["Blue","Red","Yellow","Green","Cyan","Magenta"],"vertical","+Y",14,[5,4,2,0,1,3,4,3,1,0,2,5,1,4,0,2,3,5,2,0,4,5,1,3],[24,30,6,0,18,12,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[1,"+Z","left","R","6AEBCD","E507A0",["Blue","Green","Red","Cyan","Yellow","Magenta"],"counter","-X",14,[2,5,1,4,0,3,3,4,5,1,0,2,2,1,3,0,5,4,3,0,1,5,2,4],[10,25,5,15,20,30,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[1,"+Z","below","R","6AEBCD","282813",["Blue","Green","Cyan","Magenta","Red","Yellow"],"horizontal","-Y",14,[3,0,2,4,1,5,4,0,5,3,1,2,5,2,1,0,3,4,3,2,4,0,5,1],[3,2,0,5,4,1,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[1,"+Z","in","R","6AEBCD","7D3691",["Blue","Green","Magenta","Cyan","Yellow","Red"],"stagger","E",14,[3,2,0,5,1,4,5,1,2,3,0,4,4,0,1,3,5,2,3,2,4,5,0,1],[19,0,35,8,16,27,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[1,"+Z","out","R","6AEBCD","2EF033",["Blue","Green","Yellow","Magenta","Red","Cyan"],"shuffle","external",14,[3,4,2,5,0,1,5,3,4,0,2,1,1,3,0,5,2,4,3,5,0,4,2,1],[14,25,28,17,9,0,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]],[1,"-Z","right","I","DD06A0","DD06A0",["Blue","Green","Yellow","Red","Cyan","Magenta"],"diagonal","-X",12,[0,4,2,5,3,1,4,3,1,0,2,5,0,2,1,5,3,4,5,1,0,3,2,4],[35,14,0,7,28,21,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[1,"-Z","above","I","DD06A0","105E36",["Blue","Cyan","Red","Green","Yellow","Magenta"],"vertical","+Y",12,[3,5,4,1,0,2,3,2,4,1,0,5,0,1,2,5,4,3,5,1,4,3,0,2],[24,30,6,18,12,0,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[1,"-Z","left","I","DD06A0","972994",["Blue","Cyan","Green","Magenta","Red","Yellow"],"counter","+X",12,[3,4,0,1,5,2,4,3,5,2,1,0,1,5,3,4,2,0,2,3,0,1,4,5],[25,20,5,15,30,10,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[1,"-Z","below","I","DD06A0","19F438",["Blue","Cyan","Magenta","Green","Yellow","Red"],"horizontal","-Y",12,[1,5,0,3,2,4,0,4,2,3,1,5,5,0,2,1,3,4,2,4,0,3,1,5],[5,4,3,2,0,1,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[1,"-Z","in","I","DD06A0","F70780",["Blue","Cyan","Yellow","Magenta","Red","Green"],"stagger","E",12,[0,1,2,4,3,5,5,2,1,4,3,0,5,1,2,3,4,0,5,4,1,3,0,2],[27,0,35,16,8,19,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[1,"-Z","out","I","DD06A0","AA3B7B",["Blue","Magenta","Red","Yellow","Cyan","Green"],"shuffle","external",12,[1,2,5,4,3,0,2,1,0,3,5,4,0,2,4,3,5,1,4,5,3,0,1,2],[0,17,9,28,25,14,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]],[2,"+X","right","h","11EBF8","11EBF8",["Blue","Red","Magenta","Cyan","Green","Yellow"],"diagonal","+Y",22,[2,3,4,5,0,1,0,5,2,1,3,4,3,5,1,2,4,0,2,1,4,0,3,5],[7,0,21,14,28,35,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[2,"+X","above","h","11EBF8","652C7F",["Blue","Green","Red","Yellow","Cyan","Magenta"],"vertical","+Z",22,[1,0,5,3,2,4,1,2,5,0,3,4,4,1,2,5,3,0,3,4,5,2,0,1],[30,18,6,0,12,24,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[2,"+X","left","h","11EBF8","FC2DDF",["Blue","Green","Yellow","Red","Cyan","Magenta"],"counter","-Y",22,[1,0,5,3,4,2,3,1,4,2,5,0,0,4,2,5,3,1,3,0,4,2,5,1],[10,25,5,15,30,20,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[2,"+X","below","h","11EBF8","69D817",["Blue","Cyan","Green","Magenta","Red","Yellow"],"horizontal","-Z",22,[2,5,4,3,0,1,2,3,1,0,5,4,1,0,4,2,3,5,4,0,3,2,1,5],[5,4,2,1,0,3,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[2,"+X","in","h","11EBF8","9C0E76",["Blue","Cyan","Yellow","Magenta","Red","Green"],"stagger","E",22,[3,2,5,0,4,1,2,0,4,3,1,5,5,2,0,4,1,3,1,0,3,5,2,4],[35,19,27,0,16,8,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[2,"+X","out","h","11EBF8","ABCA9A",["Blue","Magenta","Cyan","Red","Green","Yellow"],"shuffle","external",22,[1,5,2,4,3,0,2,0,1,5,4,3,5,0,1,2,3,4,5,2,3,0,4,1],[0,9,17,25,28,14,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]],[2,"-X","right","o","0B2ED2","0B2ED2",["Blue","Magenta","Red","Yellow","Green","Cyan"],"diagonal","-Y",4,[2,5,1,3,4,0,1,2,5,3,4,0,0,4,1,3,5,2,2,5,3,4,0,1],[21,28,35,0,14,7,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[2,"-X","above","o","0B2ED2","C40B08",["Blue","Magenta","Yellow","Red","Green","Cyan"],"vertical","+Z",4,[4,5,1,3,0,2,1,0,4,2,3,5,1,4,3,5,0,2,3,0,2,1,4,5],[12,0,6,24,30,18,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[2,"-X","left","o","0B2ED2","7438A3",["Blue","Yellow","Green","Cyan","Red","Magenta"],"counter","+Y",4,[3,4,2,5,0,1,4,2,1,3,5,0,4,2,0,1,3,5,1,2,5,4,0,3],[30,25,20,15,5,10,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[2,"-X","below","o","0B2ED2","93E5F1",["Blue","Yellow","Magenta","Cyan","Red","Green"],"horizontal","-Z",4,[5,1,3,4,2,0,3,4,0,1,5,2,3,1,4,5,2,0,5,2,3,1,0,4],[0,5,3,4,1,2,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[2,"-X","in","o","0B2ED2","A7E879",["Cyan","Red","Magenta","Green","Blue","Yellow"],"stagger","E",4,[2,4,3,5,1,0,2,4,0,3,1,5,0,4,5,2,1,3,3,2,4,0,1,5],[0,27,35,16,8,19,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[2,"-X","out","o","0B2ED2","37DD1A",["Cyan","Green","Red","Magenta","Blue","Yellow"],"shuffle","external",4,[4,1,5,2,0,3,1,4,5,0,3,2,0,1,5,2,4,3,5,4,2,0,1,3],[25,28,17,9,14,0,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]],[2,"+Y","right","E","89E081","89E081",["Cyan","Red","Yellow","Green","Blue","Magenta"],"diagonal","+Z",16,[3,5,4,2,0,1,5,1,0,2,3,4,3,5,0,4,2,1,3,1,4,2,0,5],[7,35,21,28,14,0,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[2,"+Y","above","E","89E081","1F0217",["Cyan","Green","Blue","Magenta","Red","Yellow"],"vertical","+X",16,[3,2,4,5,0,1,5,3,4,1,0,2,1,3,5,2,4,0,0,3,5,4,2,1],[18,0,6,24,12,30,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[2,"+Y","left","E","89E081","1532CC",["Cyan","Green","Yellow","Magenta","Red","Blue"],"counter","-Z",16,[2,0,5,1,3,4,1,0,5,2,3,4,4,2,1,3,5,0,2,1,4,0,5,3],[5,15,25,30,10,20,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[2,"+Y","below","E","89E081","7ADF15",["Cyan","Blue","Magenta","Red","Green","Yellow"],"horizontal","-X",16,[2,1,0,5,4,3,5,2,4,3,0,1,2,5,1,3,4,0,4,0,1,3,5,2],[3,0,4,5,2,1,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[2,"+Y","in","E","89E081","521E1C",["Cyan","Magenta","Red","Blue","Green","Yellow"],"stagger","E",16,[3,2,5,0,4,1,3,2,5,1,4,0,0,3,2,5,1,4,4,1,3,5,2,0],[16,19,0,8,35,27,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[2,"+Y","out","E","89E081","A1228C",["Cyan","Magenta","Blue","Yellow","Red","Green"],"shuffle","external",16,[3,4,0,1,5,2,0,3,4,5,2,1,5,0,3,1,2,4,2,3,4,5,0,1],[25,14,28,9,0,17,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]],[2,"-Y","right","f","ABE495","ABE495",["Cyan","Magenta","Green","Blue","Red","Yellow"],"diagonal","-Z",10,[4,0,2,5,1,3,2,4,0,5,1,3,2,1,0,5,4,3,4,0,3,5,2,1],[14,7,28,21,0,35,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[2,"-Y","above","f","ABE495","86E869",["Cyan","Magenta","Yellow","Blue","Red","Green"],"vertical","+X",10,[2,0,5,1,4,3,4,5,3,1,0,2,2,0,5,3,1,4,2,4,0,3,5,1],[30,6,0,18,24,12,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[2,"-Y","left","f","ABE495","21F5EC",["Cyan","Yellow","Blue","Red","Green","Magenta"],"counter","+Z",10,[4,0,1,3,5,2,3,1,4,2,0,5,2,1,3,0,4,5,4,0,5,1,3,2],[20,5,30,10,25,15,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[2,"-Y","below","f","ABE495","63EE1C",["Magenta","Red","Green","Cyan","Blue","Yellow"],"horizontal","-X",10,[4,3,5,2,1,0,1,5,2,4,0,3,0,3,1,5,2,4,0,2,3,1,4,5],[3,0,5,1,4,2,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[2,"-Y","in","f","ABE495","2B1AAC",["Magenta","Red","Cyan","Yellow","Green","Blue"],"stagger","E",10,[1,2,3,4,5,0,1,4,2,3,5,0,0,5,3,4,1,2,5,1,3,0,2,4],[8,27,16,19,35,0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[2,"-Y","out","f","ABE495","A11690",["Magenta","Green","Blue","Red","Cyan","Yellow"],"shuffle","external",10,[2,5,0,4,3,1,5,4,1,0,3,2,1,2,4,0,5,3,4,2,3,0,5,1],[9,25,28,0,17,14,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]],[2,"+Z","right","Y","E6D149","E6D149",["Magenta","Red","Yellow","Cyan","Green","Blue"],"diagonal","+X",14,[3,1,4,0,2,5,1,3,4,0,2,5,1,2,3,4,0,5,0,4,1,3,5,2],[28,14,35,7,0,21,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[2,"+Z","above","Y","E6D149","1B39D4",["Magenta","Green","Cyan","Red","Blue","Yellow"],"vertical","+Y",14,[3,0,2,1,4,5,3,2,1,5,0,4,4,0,1,2,3,5,4,1,5,3,2,0],[30,24,6,0,12,18,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[2,"+Z","left","Y","E6D149","60ED1C",["Magenta","Blue","Red","Cyan","Green","Yellow"],"counter","-X",14,[2,5,1,4,3,0,5,0,3,2,1,4,0,5,1,2,3,4,4,1,2,5,3,0],[25,20,30,15,5,10,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[2,"+Z","below","Y","E6D149","A40D8F",["Magenta","Blue","Cyan","Yellow","Red","Green"],"horizontal","-Y",14,[0,5,4,1,3,2,1,5,2,0,3,4,4,3,2,5,0,1,3,5,0,4,2,1],[4,0,1,5,3,2,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[2,"+Z","in","Y","E6D149","F91C0D",["Magenta","Cyan","Green","Red","Blue","Yellow"],"stagger","E",14,[3,0,4,5,2,1,1,0,5,3,4,2,2,1,0,4,3,5,5,0,3,2,4,1],[27,0,19,16,8,35,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[2,"+Z","out","Y","E6D149","AAD5AF",["Magenta","Cyan","Yellow","Green","Red","Blue"],"shuffle","external",14,[1,4,5,3,2,0,1,0,2,5,3,4,2,1,5,4,3,0,4,5,0,3,1,2],[25,0,14,17,9,28,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]],[2,"-Z","right","P","58EC1C","58EC1C",["Magenta","Cyan","Blue","Red","Green","Yellow"],"diagonal","-X",12,[1,2,3,5,4,0,5,1,4,2,3,0,3,2,5,4,1,0,1,3,5,4,0,2],[35,0,21,7,14,28,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34]],[2,"-Z","above","P","58EC1C","8C43B2",["Magenta","Yellow","Red","Blue","Green","Cyan"],"vertical","+Y",12,[1,2,5,3,0,4,0,3,4,2,5,1,1,5,0,3,2,4,1,2,3,4,0,5],[30,24,6,0,12,18,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,29,31,32,33,34,35]],[2,"-Z","left","P","58EC1C","130F10",["Magenta","Yellow","Blue","Cyan","Red","Green"],"counter","+X",12,[2,5,4,3,0,1,3,2,5,1,4,0,1,5,2,4,3,0,0,3,5,4,2,1],[5,20,15,25,10,30,0,1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,35]],[2,"-Z","below","P","58EC1C","95D9B4",["Yellow","Red","Blue","Green","Cyan","Magenta"],"horizontal","-Y",12,[5,4,0,2,1,3,1,2,5,4,0,3,5,3,0,4,2,1,2,4,5,1,0,3],[0,2,5,3,4,1,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],[2,"-Z","in","P","58EC1C","72ECFC",["Yellow","Red","Magenta","Blue","Green","Cyan"],"stagger","E",12,[4,5,2,0,1,3,2,1,5,4,3,0,2,4,3,1,0,5,4,0,3,1,5,2],[16,35,19,8,0,27,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,20,21,22,23,24,25,26,28,29,30,31,32,33,34]],[2,"-Z","out","P","58EC1C","2620F7",["Yellow","Green","Blue","Magenta","Red","Cyan"],"shuffle","external",12,[3,1,0,5,4,2,1,2,3,4,0,5,2,5,1,0,4,3,2,3,4,1,0,5],[28,9,0,17,25,14,1,2,3,4,5,6,7,8,10,11,12,13,15,16,18,19,20,21,22,23,24,26,27,29,30,31,32,33,34,35]]]};
+// EVE 160 companion to WA7's AutonomousGarden. Stored score rows never contain executable code.
+const require160=(ok,s)=>{if(!ok)throw Error(s)}
+const names160=['Prefix','Product','CRT fold','Periodic','Span 3','Span 9','Span 27','Span 81','Weighted pair','4D shell','4D prefix']
+function refs160(row){const k=row[0];return k>=9?[]:row.slice(k===8?3:1)}
+function leaf160(id,row){
+ const j=id%4,r=row.map(BigInt)
+ require160(row.length===[2,4,1][j],'leaf shape')
+ return j===2?[[0n,1n,1n],r[0]]:[canon(j===0?[0n,...r]:r),0n]
+}
+function resolve160(r,p){
+ const k=r[0], A=p[0],B=p[1]
+ require160(k<=10&&p.length===[1,2,2,2,1,1,1,1,2,0,0][k],'parent count')
+ if(k===0){require160(A[1]===0n&&A[0].length<5,'prefix domain');return [prefixExclusive(A[0]),0n]}
+ if(k===1){require160(!A[1]&&!B[1]&&A[0].length+B[0].length<=6,'product domain');return [mulPoly(A[0],B[0]),0n]}
+ if(k===2){require160(A[1]>1n&&B[1]>1n&&gcdBig(A[1],B[1])===1n&&String(A[0])===String(B[0]),'CRT domain');return [A[0],A[1]*B[1]]}
+ if(k===3){require160(!A[1]&&B[1]>1n,'fold domain');return [A[0],B[1]]}
+ if(k<8)return [spanPoly(A[0],3n**BigInt(k-3),A[1]),A[1]]
+ if(k===8){require160(!A[1]&&!B[1]&&r[1]>=1&&r[1]<=12&&r[2]>=1&&r[2]<=12,'combination domain');return [addPoly(scalePoly(A[0],BigInt(r[1])),scalePoly(B[0],BigInt(r[2]))),0n]}
+ require160(r.length===2&&r[1]>0,'shell width')
+ const n4=[0n,1n,14n,36n,24n],c=addPoly(shiftPolySigned(n4,BigInt(r[1])),n4,-1n)
+ return [k===9?c:prefixExclusive(c),0n]
+}
+const fetched160=0;
+function time160(shell){
+ require160(lawKey(...shell)==='1,14,36,24|0','unit shell required')
+ let x=[0n]
+ for(const [w,L] of [[1n,3n],[2n,9n],[4n,27n]])x=addPoly(x,scalePoly(spanPoly(shell[0],L),w))
+ return [prefixExclusive(x),0n]
+}
+async function open160(roots,kind,local=null){
+ const memo=new Map(),rows=Object.create(null)
+ require160(['solo','temporal','triad','live','sum'].includes(kind)&&roots.length===(kind==='triad'?3:1),'score shape')
+ async function go(id,d){
+  require160(Number.isSafeInteger(id)&&id>=0&&id<=4294967295&&d<96&&memo.size<=65536,'address or depth')
+  if(memo.has(id))return memo.get(id)
+  const r=local[String(id)]
+  require160(Array.isArray(r)&&r.length>=1&&r.length<=5&&r.every(x=>Number.isSafeInteger(x)&&x>=0&&x<2**48),'row')
+  rows[id]=r
+  let pair
+  if(id%4!==3)pair=leaf160(id,r)
+  else{
+   const inputs=[]
+   for(const l of refs160(r)){require160(l%4!==3||l<id,'cycle');inputs.push(await go(l,d+1))}
+   pair=resolve160(r,inputs)
+  }
+  require160(pair[0].length<=5&&pair[0].every(z=>z>=0n&&z<(1n<<128n))&&pair[1]<=100000n&&pair[1]!==1n,'scope')
+  memo.set(id,pair);return pair
+ }
+ const acts=[]
+ let visits=0
+ async function reduce(id,d){
+  require160(d<32&&++visits<=135000,'tree size')
+  if(!Array.isArray(id))return go(id,0)
+  require160(kind==='sum'&&id.length===3,'ordered triple')
+  const [x,y,z]=await Promise.all(id.map(child=>reduce(child,d+1)))
+  require160(x[1]===y[1]&&y[1]===z[1],'mixed residue rings')
+  const c=addPoly(addPoly(x[0],y[0]),z[0])
+  return [x[1]?canon(c.map(t=>t%x[1])):c,x[1]]
+ }
+ for(const root of roots)acts.push(await reduce(root,0))
+ if(kind==='triad'||kind==='temporal')acts[acts.length-1]=time160(acts[acts.length-1])
+ return {acts,recipe:{schema:'Garden160.score.v1',kind,roots,rows,authority:'NONE'}}
+}
+function play160(pair,n){
+ const [c,m]=pair
+ let value=evalLawBig(c,m,n),lane='BigInt'
+ try{
+  if(c.some(x=>x>I64_MAX))return {value,lane}
+  const f=compileLawI64(c,m)
+  if(n<=f.safe64){
+   const w=f.fn(n)
+   require160(w===value,'WASM mismatch');lane='WASM i64'
+  }
+ }catch(e){if(!String(e).includes('HOLD_I64_UNSAFE_AT_ZERO'))throw e}
+ return {value,lane}
+}
+
+const X=id=>document.getElementById(id)
+const U=(id,v)=>X(id).textContent=v
+const words=['+X','-X','+Y','-Y','+Z','-Z'],dirs=['right','above','left','below','in','out']
+const inks={Red:'#ff7370',Green:'#68eb92',Blue:'#779cff',Yellow:'#ffdd68',Magenta:'#ef83e1',Cyan:'#67efef'}
+const rings=['#72e6ce','#c59df9','#ffc686'],poles=['#ea625a','#42cbce','#56be87','#df79d7','#5f91fd','#f1bf55']
+for(const k of words)X('pole160').add(new Option(k,k))
+for(const k of dirs)X('arm160').add(new Option(k,k))
+X('arm160').value='in'
+let angle160=-.66, tilt160=.42, orient160=0, motion160=0,step160=35,selection160, imported160
+const ax160=()=>X('tor160').selectedIndex,px160=()=>X('pole160').selectedIndex
+const v160=(h=ax160(),p=px160(),a=X('arm160').selectedIndex)=>SP.views[36*h+6*p+a]
+const epoch160=()=>selection160?.n??0n
+const unit=(axis)=>[0,1,2].map(k=>k===(axis>>1)?1-axis%2*2:0)
+const mulv=(v,n)=>v.map(t=>t*n)
+function rotv([a,b,c,d],[x,y,z]){
+ const t=a*a+b*b+c*c+d*d
+ return [(a*a+b*b-c*c-d*d)*x+2*(b*c-a*d)*y+2*(b*d+a*c)*z,2*(b*c+a*d)*x+(a*a-b*b+c*c-d*d)*y+2*(c*d-a*b)*z,2*(b*d-a*c)*x+2*(c*d+a*b)*y+(a*a-b*b-c*c+d*d)*z].map(s=>s/t)
+}
+function observe160(){
+ const cv=X('world'),ctx=cv.getContext('2d'), h=ax160(),pole=px160(),q=SP.rotation.q[orient160]
+ const idx=SP.rotation.pairs.findIndex(p=>p.includes(orient160)),sign=SP.rotation.pairs[idx][0]===orient160?1:-1
+ const tau=2*Math.PI,ca=Math.cos(angle160),sa=Math.sin(angle160),ct=Math.cos(tilt160),st=Math.sin(tilt160)
+ function project([x,y,z]){
+  const X=x*ca+z*sa,Z=-x*sa+z*ca
+  return [275+X,231-y*ct+st*Z,y*st+ct*Z]
+ }
+ function line(points,col,w,fill=null,close=false){
+  ctx.beginPath();for(const [x,y] of points)ctx.lineTo(x,y)
+  if(close)ctx.closePath()
+  if(fill){ctx.fillStyle=fill;ctx.fill()}ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke()
+ }
+ function dot(P,r,color,edge='#ffffff38'){
+  ctx.beginPath();ctx.arc(P[0],P[1],r,0,tau);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=edge;ctx.lineWidth=1;ctx.stroke()
+ }
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,550,463)
+ const sphere=186
+ dot([275,231],sphere,'#10304140','#7299bd6b')
+ for(let a=0;a<3;a++){
+  let points=[]
+  for(let i=0;i<=144;i++){
+   const v=[0,0,0];v[(a+1)%3]=sphere*Math.cos(i*tau/144);v[(a+2)%3]=sphere*Math.sin(i*tau/144);points.push(project(v))
+  }line(points,'#6599b680',1.4)
+ }
+ const clock=epoch160()
+ // Each torus is sampled as a horn torus. The three slots have independent clocks.
+ for(let j=2;j>=0;j--){
+  const r=19*(1<<j),f=Number(clock%[12n,24n,144n][j])/[12,24,144][j]
+  const tor=(u,v)=>{
+   const v3=[r*(1+Math.cos(v))*Math.cos(u),r*Math.sin(v),r*(1+Math.cos(v))*Math.sin(u)]
+   return project(v3.slice(j).concat(v3.slice(0,j)))
+  }
+  for(let k=0;k<24;k++){
+   const pts=[]
+   for(let i=0;i<=48;i++)pts.push(tor(tau*(k+f)/24,tau*i/48))
+   line(pts,rings[j]+(j===h?'40':'20'),.85)
+  }
+  for(let k of [0,1,2,4,5]){
+   let pts=[]
+   for(let i=0;i<=96;i++)pts.push(tor(tau*i/96,k*tau/6))
+   line(pts,rings[j]+(j===h?'a0':'5e'),k===0?1.8:1)
+  }
+  dot(tor(tau*f,0),j===h?5:3.8,rings[j])
+ }
+ // Fixed outer contacts, fixed face centers. A view change permutes the other 48 stickers.
+ const anchors=words.map((s,i)=>project(mulv(unit(i),sphere)))
+ for(let i=0;i<6;i++){
+  const v=unit(i),n=unit((i+2)%6),p=[]
+  for(let j=0;j<=60;j++){
+   const u=j/60,r=41+(sphere-41)*u
+   const w=Math.sin(Math.PI*u)*Math.sin(Math.PI*2*u)*13*sign
+   p.push(project(v.map((t,k)=>r*t+w*n[k])))
+  }
+  line(p,poles[i]+'bd',i===pole?6:3)
+ }
+ const faces=[]
+ for(let i=0;i<6;i++){
+  let v=unit(i);const view=project(v)
+  if(view[2]<.0001)continue
+  const fu=unit((i+2)%6),fv=unit((i+4)%6)
+  for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){
+   const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([l,m])=>project(v.map((t,k)=>43*t+27*((a+.46*l)*fu[k]+(b+.46*m)*fv[k]))))
+   const faceID=(a||b)?[0,1,2,3,4,5].find(j=>rotv(q,unit(j)).every((x,l)=>v[l]===x)):i
+   const c=project(v.map((t,k)=>43*t+27*(a*fu[k]+b*fv[k])))
+   faces.push({corners,c,i,faceID,center:!a&&!b})
+  }
+ }
+ for(let F of faces.sort((a,b)=>a.c[2]-b.c[2])){
+  line(F.corners,'#091422',1.4,poles[F.faceID],true)
+  if(F.center)dot(F.c,5.4,'#122834','#f4fbff')
+ }
+ for(let i=0;i<6;i++){
+  let [x,y]=anchors[i],k=v160(h,i,0)
+  dot([x,y],i===pole?17:13,'#071827',i===pole?'#ffffff':poles[i])
+  ctx.font='bold 17px system-ui';ctx.fillStyle='#'+k[4];ctx.textAlign='center';ctx.textBaseline='middle'
+  ctx.fillText(k[3],x,y);ctx.font='bold 12px monospace';ctx.fillStyle='#d6e8f5';ctx.fillText(words[i],x+(x>=275?28:-28),y)
+ }
+ U('orientation160','View '+(idx+1)+' / 24   ·   Lift '+(sign===1?'+':'−')+'   ·   State '+(orient160+1)+' / 48')
+}
+function grid160(){
+ const v=v160(),[h,p,arm,letter,color,hex,pal,trail,to,center,k,forward]=v
+ const T=X('token160');T.replaceChildren()
+ for(let i=-1;i<6;i++){const t=document.createElement('span');t.textContent=i<0?letter:hex[i];t.style.color=i<0?'#'+color:inks[pal[i]];T.append(t)}
+ U('port160',p+' · '+arm+' → '+(to==='E'?'face '+center+' → Point Zero':to)+' · '+trail)
+ const [x,y]=SP.helix[step160],n=epoch160()
+ const val=selection160?.vals[h]??selection160?.vals.at(-1)??0n
+ const z=Number(val%24n)
+ const sym=(x,y,z)=>k[(k[6+x%6]+k[12+y%6]+k[18+z%6])%6]
+ const cell=+sym(x,y,z)+6*((z/6|0)&1) +12*((z>=12?1:0)^(letter===letter.toUpperCase()?1:0))
+ const c=X('plane').getContext('2d')
+ c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,280,196)
+ const gx=5,gy=15
+ for(let i=0;i<36;i++){
+  const pos=forward[i],a=pos%6,b=pos/6|0,d=sym(i%6,i/6|0,0),col=inks[pal[d]],on=x===a&&y===b
+  c.fillStyle=on?col:col+'19';c.fillRect(gx+a*28,gy+b*28,25,25);c.font='bold 15px monospace';c.textAlign='center';c.fillStyle=on?'#051829':col;c.fillText(hex[d],gx+a*28+12.5,gy+b*28+17)
+ }
+ const gid=Number((val+BigInt(cell))%64n),j=gid%9,row=gid/9|0,t=Number(n%144n)*Math.PI/72
+ const fx=Math.fround(3+j*.75+row*.375),fy=Math.fround(2.5+(8-j)*.65+row*.25),ph=Math.fround(j*(Math.PI/4.5)+row*Math.PI/16),rad=Math.fround((j===4 ? .28 : SP.glyph.upper[j] ? .38 : .32)+row*.015)
+ const im=c.createImageData(192,192)
+ for(let iy=0;iy<192;iy++)for(let ix=0;ix<192;ix++){
+  const x=(ix-96)/148,y=(iy-96)/148,d=Math.abs(Math.hypot(x,y)-rad)-.045
+  const v=.5*Math.cos(fx*x+ph+t)+.35*Math.sin(fy*y-ph+2*t)+.15*Math.cos((fx+fy)*(x*y)+3*t)
+  let a=(.55+.45*Math.tanh(v))/(1+Math.exp(18*d))
+  im.data.set([136,247,215,255*a],(192*iy+ix)*4)
+ }
+ c.putImageData(im,362,84);c.font='12px monospace';c.fillStyle='#b1cddd';c.fillText('Glyph '+gid,228,159)
+ U('seek160','(' + x+', '+y+') · cell '+(step160+1)+'/36 · z '+z+' → '+cell)
+}
+function render160(){observe160();grid160()}
+function rotate160(axis,n){
+ if(motion160)return
+ function next(){
+  orient160=SP.rotation.next[orient160][axis];observe160()
+  if(--n>0)motion160=setTimeout(next,120);else motion160=0
+ } next()
+}
+;['X','Y','Z'].forEach((v,j)=>X('turn'+v).onclick=()=>rotate160(j,1))
+X('turnFull').onclick=()=>rotate160(1,4)
+X('home160').onclick=()=>{clearTimeout(motion160);motion160=0;orient160=0;angle160=-.66;tilt160=.42;observe160()}
+let drag160
+X('world').onpointerdown=e=>{drag160=[e.clientX,e.clientY];e.target.setPointerCapture(e.pointerId)}
+X('world').onpointermove=e=>{if(!drag160)return;angle160+=(e.clientX-drag160[0])*.01;tilt160=Math.max(-1.3,Math.min(1.3,tilt160-(e.clientY-drag160[1])*.01));drag160=[e.clientX,e.clientY];observe160()}
+X('world').onlostpointercapture=()=>{drag160=null}
+X('back160').onclick=()=>{step160=(step160+35)%36;grid160()}
+X('step160').onclick=()=>{step160=(step160+1)%36;grid160()}
+X('edge160').onclick=()=>{step160=35;grid160()}
+for(const id of ['pole160','arm160','tor160'])X(id).onchange=render160
+
+const jsonHash160=async obj=>sha256Hex(new TextEncoder().encode(JSON.stringify(obj)))
+const mathPlan160={shell:4,width:1,span:[3,9,27],weight:[1,2,4],prefix:'exclusive'}
+const readings160=[97n,101n,103n], chain160=[]
+let busy160=false,focus160=null
+function getFocus160(){return focus160}
+function stale160(){
+ selection160=null;X('binary160').disabled=true;U('size160','');X('save160').disabled=true
+ for(const name of ['stats160','parents160','lane160','detail160','res160','threads','err160'])U(name,'')
+ U('value160','Press Play to evaluate'); render160()
+}
+function controls160(){
+ const k=X('kind160').value
+ X('locator160').hidden=!/^\d$/.test(k)
+}
+function custom160(o,label){
+ if(!X('kind160').querySelector('option[value="selected"]'))X('kind160').add(new Option(label,'selected'))
+ X('kind160').value='selected';X('kind160').selectedOptions[0].textContent=label
+ focus160=o;controls160()
+}
+async function perform160(){
+ if(busy160)return
+ busy160=true
+ const locks=['kind160','row160','n160','play160','max160','jump160','zero160','binary160','example160','open160']
+ for(const id of locks)X(id).disabled=true
+ try{
+  stale160()
+  const raw=X('n160').value.trim()
+  require160(/^(0|[1-9]\d{0,240})$/.test(raw),'Enter a nonnegative integer of up to 241 digits.')
+  const n=BigInt(raw),f=getFocus160(),before=fetched160
+  const {acts,recipe}=await open160(f.roots,f.kind,f.rows)
+  const temporal=['temporal','triad'].includes(f.kind)
+  if(temporal)recipe.time=mathPlan160
+  recipe.residues=readings160.map(Number)
+  const sha256=await jsonHash160(recipe)
+  if(f.sha256)require160(sha256===f.sha256,'unrecognized or unreferenced score data')
+  const played=acts.map(pair=>play160(pair,n)),vals=played.map(p=>p.value),val=vals.at(-1)
+  const residues=readings160.map(m=>val%m)
+  const M=1009091n
+  const crt=residues.reduce((s,z,i)=>{
+    const p=readings160[i],q=M/p
+    let t=1n;while(t<p&&q*t%p!==1n)t++
+    return s+q*t*z
+  },0n)%M
+  require160(crt===val%M,'residue mismatch')
+  const rec={step:chain160.length+1,previous:chain160.at(-1)?.hash||null,score:sha256,
+    n:raw,values:vals.map(String),modular:String(crt),observer:[ax160(),px160(),X('arm160').selectedIndex,orient160,step160],authority:'NONE'}
+  chain160.push({...rec,hash:await jsonHash160(rec)})
+  selection160={n,vals,score:recipe,sha256,g1:await encodeG1(recipe)}
+  U('title160',temporal?'Accumulated consequence':'Evaluated law')
+  U('value160',String(val))
+  U('lane160',played.at(-1).lane+' · exact at n = '+raw)
+  X('res160').replaceChildren(...residues.map((v,i)=>{
+   const s=document.createElement('span');s.className='mono';s.textContent='mod '+readings160[i]+' → '+v;return s}))
+  U('detail160','CRT reconstruction  '+crt+'  (mod 1,009,091)')
+  const count=Object.keys(recipe.rows).length
+  U('stats160',count+' record'+(count===1?'':'s')+' · '+('independent score')+' · '+sha256.slice(0,12))
+  const lines=acts.map((p,i)=>'Part '+(i+1)+'    '+lawKey(...p))
+  if(temporal)lines.push('Last part uses spans 3, 9, 27 with weights 1, 2, 4 and an exclusive prefix.')
+  lines.push('Root addresses '+JSON.stringify(recipe.roots).slice(0,110))
+  for(const [id,r] of Object.entries(recipe.rows).slice(0,80)){
+   const lane=id%4
+   lines.push(id+'  '+(lane===3?names160[r[0]]:['Quadratic','Polynomial','Fold'][lane])+'  '+r.slice(lane===3?1:0).join(' · '))
+  }
+  if(count>80)lines.push('The download contains all '+count+' records.')
+  U('parents160',lines.join('\n'));X('parents160').style.whiteSpace='pre-wrap'
+  X('threads').replaceChildren(...[0,1,2].map(i=>{
+    const d=document.createElement('div');d.className='mono';d.style.color=rings[i]
+    d.textContent=['Self','Other','Environment'][i]+'  ·  '+[12,24,144][i]+'-step phase '+(n%[12n,24n,144n][i])+'  ·  '+(vals.length===1?'same score':i===2?'time ↑':vals[i])
+    return d
+  }))
+  U('log160',chain160.length+' local · last n '+raw+' · '+chain160.at(-1).hash.slice(0,12))
+  X('save160').disabled=false;render160()
+ }catch(e){stale160();U('value160','Held');U('err160',e.message)}
+ finally{busy160=false;for(const id of locks)X(id).disabled=false;showSize160()}
+}
+function download160(name,o){
+ const u=URL.createObjectURL(new Blob([JSON.stringify(o)+'\n'],{type:'application/json'}))
+ const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)
+}
+X('save160').onclick=()=>{if(selection160){
+ const {score,sha256}=selection160;download160('Garden160-'+score.kind+'-'+sha256.slice(0,10)+'.json',{score,sha256})}}
+X('return160').onclick=()=>download160('Returns160.json',{schema:'Garden160.returns.v1',authority:'NONE',shared_writes:0,rows:chain160})
+X('open160').onclick=()=>X('load160').click()
+X('load160').onchange=async e=>{
+ const file=e.target.files?.[0];if(!file||busy160)return
+ e.target.value=''
+ try{
+  require160(file.size<8000000,'score exceeds the 8 MB import limit')
+  if((await file.slice(0,2).text())==='G1')return await showBinary(new Uint8Array(await file.arrayBuffer()));const {score:s,sha256}=JSON.parse(await file.text())
+  require160(s?.schema==='Garden160.score.v1'&&s.authority==='NONE'&&Array.isArray(s.roots)&&s.rows&&typeof s.rows==='object'&&!Array.isArray(s.rows),'unsupported score')
+  require160(sha256===await jsonHash160(s),'score hash mismatch')
+  custom160({...s,sha256},'Opened · '+s.kind);await perform160()
+ }catch(err){stale160();U('err160',err.message);U('value160','Held')}
+}
+X('play160').onclick=perform160
+X('kind160').onchange=()=>{controls160();const k=X('kind160').value;if(/^\d$/.test(k))X('row160').value=k==='3'?689955:0;perform160()}
+for(const id of ['n160','row160']){
+ X(id).oninput=stale160
+ X(id).onkeydown=e=>{if(e.key==='Enter')perform160()}
+}
+for(const [id,val] of [['zero160','0'],['jump160','27'],['max160',String(I64_MAX)]])X(id).onclick=()=>{X('n160').value=val;perform160()}
+
+const demo="RzECAwJhZWcqREV1Z1Z0Zji4m9Z2RFd0VHY2WJvZAQkRAgIGgAGSFpcMXgUIPJOzAQIdAQ9f+rNhbfrXo1ug1FaQdquAmDQXgjDVqe9VtReeYEfQ";
+
+const kinds=['solo','temporal','triad','live','sum']
+const param=[0,0,0,0,0,0,0,0,2,1,1,2,4,1,0,1]
+const arity=[1,2,2,2,1,1,1,1,2,0,0,0,0,0,3,0]
+function encU(z,out){
+ require160(Number.isSafeInteger(z)&&z>=0&&z<2**48,'integer')
+ while(z>127){out.push(128|(z%128));z=Math.floor(z/128)}out.push(z)
+}
+async function encodeG1(s){
+ const k=kinds.indexOf(s.kind),out=[71,49,k],tags=[],args=[],seen=new Map()
+ if(k===1||k===2)out.push(3,2)
+ out.push(97,101,103)
+ function emit(i){
+  require160(tags.length<270000,'program length')
+  if(Array.isArray(i)){tags.push(14);i.forEach(emit);return}
+  if(seen.has(i)){tags.push(15);encU(seen.get(i),args);return}
+  seen.set(i,tags.length)
+  const r=s.rows[i],op=i%4===3?r[0]:11+i%4,offset=i%4===3?1:0
+  tags.push(op)
+  r.slice(offset,offset+param[op]).forEach(a=>encU(a,args))
+  r.slice(offset+param[op]).forEach(emit)
+ }
+ s.roots.forEach(emit);encU(tags.length,out)
+ for(let i=0;i<tags.length;i+=2)out.push(tags[i]*16+(tags[i+1]||0))
+ const b=Uint8Array.from(out.concat(args)),both=new Uint8Array(b.length+32)
+ both.set(b);both.set(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),b.length)
+ return both
+}
+async function showBinary(raw){
+ require160(raw.length>=41&&raw[0]===71&&raw[1]===49,'G1')
+ const data=raw.slice(0,-32),hash=new Uint8Array(await crypto.subtle.digest('SHA-256',data))
+ require160(raw.slice(-32).every((v,i)=>v===hash[i]),'G1 checksum mismatch')
+ let pos=3,seq=0
+ const u=()=>{
+  let value=0
+  for(let i=0;i<7;i++){
+   require160(pos<data.length,'truncated integer')
+   const t=data[pos++];value+=(t&127)*128**i
+   if(t<128){require160(value<2**48&&(!i||t>0),'integer');return value}
+  }
+  throw Error('integer')
+ }
+ const kind=kinds[data[2]]
+ require160(kind,'G1 mode')
+ if(kind==='temporal'||kind==='triad')require160(u()===3&&u()===2,'unknown temporal rule')
+ require160(u()===97&&u()===101&&u()===103,'residue rule')
+ const count=u(),offset=pos,nodes=[],rows=Object.create(null)
+ pos+=Math.ceil(count/2)
+ require160(count>=1&&count<=270000&&pos<=data.length&&(!(count%2)||!(data[pos-1]&15)),'length')
+ function read(d=0){
+  const j=nodes.length;require160(j<count&&d<128,'structure')
+  const op=(data[offset+(j>>1)]>>(j%2?0:4))&15
+  const pars=Array.from({length:param[op]},u)
+  if(op===15){
+   const ref=nodes[pars[0]];require160(Number.isInteger(ref),'reference')
+   nodes.push(null);return ref
+  }
+  nodes.push(null)
+  const subs=Array.from({length:arity[op]},()=>read(d+1))
+  if(op===14){require160(kind==='sum','group');return subs}
+  require160(subs.every(Number.isInteger),'children')
+  const id=4*seq+++(op<11?3:op-11)
+  rows[id]=op<11?[op,...pars,...subs]:pars
+  nodes[j]=id;return id
+ }
+ const roots=Array.from({length:kind==='triad'?3:1},()=>read())
+ require160(nodes.length===count&&pos===data.length,'trailing bytes')
+ custom160({roots,kind,rows},'G1 · '+kind+' · '+raw.length+' bytes')
+ await perform160()
+}
+function showSize160(){
+ const obj=selection160
+ X('binary160').disabled=!obj
+ if(obj)U('size160',(obj.g1.length-32)+' recipe + 32 checksum = '+obj.g1.length+' bytes')
+}
+X('binary160').onclick=()=>{
+ const b=selection160?.g1;if(!b)return
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([b],{type:'application/octet-stream'}))
+ a.download='Garden-'+selection160.score.kind+'.g16';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+X('example160').onclick=()=>showBinary(Uint8Array.from(atob(demo),c=>c.charCodeAt(0)))
+await X('example160').onclick()
+</script></body></html>

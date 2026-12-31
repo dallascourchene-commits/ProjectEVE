@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite
+*.db
+orphanim_v2/rust/target/
+*.tmp
+.DS_Store
+Thumbs.db
+# Keep multi-hundred-MB raw checkpoints and 8.9 MB monolithic HTML out of Git; pin via Sources160.json
+*aura_autonomous_garden_p*_l4_vglass.json
+GardenTriMeta160.html

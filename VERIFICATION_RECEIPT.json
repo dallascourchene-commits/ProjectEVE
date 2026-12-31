@@ -1,0 +1,66 @@
+{
+  "schema": "aura.unified_stage.verification_receipt.v1",
+  "authority": "NONE",
+  "eve160_triad_i64_max": {
+    "bytes": 84,
+    "parts_0_1": [
+      "75",
+      "7"
+    ],
+    "residues": [
+      82,
+      99,
+      87
+    ],
+    "crt": 697706,
+    "sha256": "638dbf281b042ec6f553a932d77ce60ee545850072f107c20bd3b7f919c2129e"
+  },
+  "eve160_live_triad_n27": {
+    "bytes": 2583,
+    "part": "32598730890",
+    "sha256": "de6225e0f6db562bd8a323588dab6e9bb5e4fdfbc8db2af5b7173f2405b4cce0"
+  },
+  "agent61_crt_codec": {
+    "schema": "aura.crt_codec.receipt.v1",
+    "authority": "NONE",
+    "agent61_moduli": [
+      53,
+      98
+    ],
+    "agent61_weights": [
+      3234,
+      1961
+    ],
+    "exhaustive_pairs": 5194,
+    "collisions": 0,
+    "block_trials": 10000,
+    "block_bits": 38,
+    "fixed_bits": 39,
+    "eve160_i64_max_crt": 697706,
+    "cipher12_port_parity_ok": true
+  },
+  "cipher12_k27_guard": {
+    "schema": "aura.cipher12_k27_guard.selftest.v1",
+    "ports_verified": 6,
+    "turn_360_lift": -1,
+    "turn_720_closed": true,
+    "negative_controls_held": 2
+  },
+  "vglass_rs64": {
+    "schema": "aura.vglass_rs64.selftest.v2",
+    "two_shard_recoveries": 15,
+    "three_shard_holds": 20,
+    "sqlite_used": false
+  },
+  "orphanim_v2": {
+    "schema": "aura.orphanim_v2.selftest.v1",
+    "tier1_exact_ok": true,
+    "tier2_adversarial_optimum_found": "cand_11",
+    "crystalline_rotation_invariant": true,
+    "crystalline_distinct_traces": 3,
+    "private_state_leak_held": true,
+    "recursive_27_to_1_root": "932806ae86d0c740d9757d2d829822d2d9c8c1c763f986350477517fdeea92ed",
+    "autonomic_repair_pass": true,
+    "sqlite_used": false
+  }
+}

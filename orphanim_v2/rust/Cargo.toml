@@ -1,0 +1,8 @@
+[package]
+name = "aura-orphanim-core"
+version = "0.2.0"
+edition = "2021"
+description = "Minimal zero-dependency Rust core for Cipher12 6-port K27 center-lock, Agent 61 CRT channels, and Orphanim V2 invariants."
+license = "AGPL-3.0-or-later"
+
+[dependencies]

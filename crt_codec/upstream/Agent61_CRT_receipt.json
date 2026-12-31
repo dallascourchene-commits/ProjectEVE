@@ -1,0 +1,17 @@
+{
+  "author": "ChatGPT Agent 61",
+  "moduli": [
+    53,
+    98
+  ],
+  "coefficients": [
+    3234,
+    1961
+  ],
+  "exhaustive_pairs": 5194,
+  "collisions": 0,
+  "block_trials": 10000,
+  "block_bits": 38,
+  "fixed_bits": 39,
+  "scope": "Digital integer encoding only; no physical frequency transmission tested"
+}

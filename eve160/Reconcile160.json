@@ -1,0 +1,33 @@
+{
+  "authority": "NONE",
+  "shared_writes": 0,
+  "comparison": "Read through SFS as UTF-8 and compared in full with the attested release. The Windows timing file has a separate archive name.",
+  "files": {
+    "Inventory159.json": {
+      "match": true,
+      "sha256": "b990cbe1e98e8c730d86b0352c59d68eddc7fa3dc5fe8f1d4a4a0f4043b633fb",
+      "local": "Inventory159.json",
+      "bytes": 7119
+    },
+    "ThinkPadScore159.json": {
+      "match": true,
+      "sha256": "3cb160f894e3c05bba6847ea4f31b0f83eb231e063d5b4ce5aab4bf07e50bd53",
+      "local": "Score159_Native/Score159.json",
+      "bytes": 3815
+    },
+    "Autonomous159.json": {
+      "match": true,
+      "sha256": "532d52e63dd46aad3f70a1ce6063219b4598519547a6bd46663eb719260557e1",
+      "local": "Autonomous159.json",
+      "bytes": 5759
+    },
+    "Autonomous159.py": {
+      "match": true,
+      "sha256": "cd6bfc0db7d88a9cb2cbb99c9175dd68ddd7727f132eb1f11b553a0b6ce5f545",
+      "local": "Autonomous159.py",
+      "bytes": 6159
+    }
+  },
+  "official_report": "https://docs.google.com/document/d/1XlnX1FVpLr6zYVW0x_DYssPZR3nZU2cx/edit?usp=drivesdk&ouid=102899751550177198197&rtpof=true&sd=true",
+  "manifest": "https://drive.google.com/file/d/1CTW8yGM6WM5fpQ0xjx1GYF_YtdN-4pSO/view"
+}

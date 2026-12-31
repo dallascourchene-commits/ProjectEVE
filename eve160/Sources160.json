@@ -1,0 +1,24 @@
+{
+  "checkpoints": {
+    "163950": "67b1b17c068f74a9eab670e90445d69b222a22d5a90f1186f6395325a46624bf",
+    "206850": "2ef442099a3e55e6ef5cb05b6a2bbcf25fdecf958c4e251f1eba923707c18524",
+    "336550": "557f32851551de137e8cc17e8815d89da46bbfe5277c7f21fb4dfa1fe2ae5cff",
+    "542490": "b33d89342b4acefdd41687d43f57fcb371bd99206a01b132217cde92f8d2bf1e",
+    "671590": "6d55071801cec0282eccef116144a30c704b5199a02b224cf49ae7ff8a61ed60",
+    "773090": "8b8688a296b5daa3b383615742486220d86611e8f99538c40e39b4f674910d51",
+    "886990": "540d5641bb63b2e58f81b4906313270718bf3f73e406ea0846e2ac4faba914a3",
+    "1755875": "7f262cb9d63a843ec2aad7c3fb571a103f5593592fe55e66543b26abd894bbc1"
+  },
+  "wa7": {
+    "cipher12_prototype_verifier.py": "ed71cb1265721334194588e722d3cc1c4ed4a377590a8f1049daac6fd432dc93",
+    "cipher12_prototype_verifier.rs": "2293d50f06a0024d50cc8c4543a00e69e4abc95e94369baa269cb0c37895318a",
+    "AuraOS_Mathematical_Garden_Autonomous_L4.html": "fc11687443ee004a8a967788836b32b6eb3c3207d73eb60b0e80070b39aa12f2",
+    "prototype.aev": "aed563309f0a2fdb281eb8e6669bcbcf929a6e197051df9ac8219f7bf8a31d8a",
+    "22_EVE_159_WA7_Shadow.md": "8331bd143b797d93228689803b4deffdde764264d52fda9fb8b7e1836a021b03",
+    "Manifest159_WA7_Shadow.json": "03f03bef4e6ad23c9b495929e784dcf726fe5549114b18b3ae5c9edaa743c0ca",
+    "cipher12_prototype_receipt.json": "6f23b456a9a8c37a6cea49193d1e029d7a3527606e97cac13e4040fb02360964",
+    "v20_glyph_recovery_inventory.json": "7d8c0821ae61faf2d3653308edb6ab2f1bcc188299929c6a2f450ae5d7aa650c"
+  },
+  "authority": "NONE",
+  "shared_writes": 0
+}
