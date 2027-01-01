@@ -1,0 +1,426 @@
+{
+  "script": "frontier64_033.py",
+  "modulus_P": 65521,
+  "wetware_latest_checkpoint": "Garden161-20261231125213272-P1933668-changes-00ea111a-7.vg161",
+  "wetware_catalog_laws": 1241707,
+  "wetware_32_law_hydrate_ms": 3851.44,
+  "recording_path": "C:\\AuraConnectome\\Agent64-Research\\frontier64_033_recording.json",
+  "recording_bytes": 46646,
+  "recording_sha256": "b883c6c6dbccc75149b76d5e7ff159d6bed7418c6f57abb02a7d0ef2650b5d2a",
+  "total_elapsed_ms": 16790.55,
+  "part1_agent64_029_to_032_audit": {
+    "untouched_artifact_sha256": {
+      "scale64_029.py": "846ef4551db7e3b16cfb500d1849a444ba10dadc18d34d51e2f47c8717b2c58c",
+      "scale64_029.json": "35dbc68bfab16c3602f60278bcf46a3260b8c9be1dff060d138fb8d9ba1ca527",
+      "lattice64_030.py": "d1860f62776f8bc77ef9ddf46e56804153d5f243d4b77ba10e209c508e12dcfe",
+      "lattice64_030.json": "be697df2888245e280af111ee5c926aad0a422dc99889e9029484920c550f0b7",
+      "equilibrium64_031.py": "de4baf99472284243095bd2b95a613b1f6b1bb5a24328a6d031d356f0a02e030",
+      "equilibrium64_031.json": "79c1356bf9b864042ec5767c58d62134d3f97c5e0d6662cd965157cea2a2e7ef",
+      "sovereign64_032.py": "8abab8c7c0e5208cb48a16cc9ee3a8faa958b345e941ab34adec8d585f98cac3",
+      "sovereign64_032.json": "def003e0e2318ba2b56a02f940bb7eafd32593042d8d6f0876b80e3793482a33"
+    },
+    "verified_invariants": {
+      "exp029_roundtrips": 1000,
+      "exp029_gap": "linear batches [0..23], empty 9th move [], 0 cross-scale coupling",
+      "exp030_orders": 362880,
+      "exp030_typed_collisions": 297597,
+      "exp030_scalar_collisions": 41687,
+      "exp031_regenerative_peak_records": 1,
+      "exp031_gap": "history.clear() amnesia + trivial list(skills) copy, static mod3 compatibility",
+      "exp032_independent_recheck_exact": true,
+      "exp032_global_distinct": 2187,
+      "exp032_gap": "external contexts, no withhold/nonrelation, 2nd triad score!=transform mismatch"
+    }
+  },
+  "part2a_lehmer_bijection_030_upgrade": {
+    "total_permutations": 362880,
+    "distinct_lehmer_ranks": 362880,
+    "lehmer_collisions": 0,
+    "baseline_030_typed_collisions": 297597,
+    "exact_unrank_roundtrips": 362880,
+    "scalar_multiset_sequences": 90720,
+    "exact_positional_to_scalar_ratio": 4,
+    "bits_required_exact": 19,
+    "elapsed_ms": 3121.08
+  },
+  "part2b_native_k27_c3_coupled_029_upgrade": {
+    "native_point_zeros": [
+      0,
+      13,
+      26
+    ],
+    "native_c3_orbits": [
+      [
+        1,
+        3,
+        9
+      ],
+      [
+        2,
+        6,
+        18
+      ],
+      [
+        4,
+        12,
+        10
+      ],
+      [
+        5,
+        15,
+        19
+      ],
+      [
+        7,
+        21,
+        11
+      ],
+      [
+        8,
+        24,
+        20
+      ],
+      [
+        14,
+        16,
+        22
+      ],
+      [
+        17,
+        25,
+        23
+      ]
+    ],
+    "unique_gates_per_scale": 24,
+    "scale_gate_instances_per_pass": 72,
+    "cross_scale_closure_links": 6,
+    "trials": 1000,
+    "exact_roundtrips": 1000,
+    "causal_coupling_micro_to_meso": "100/100",
+    "causal_coupling_micro_to_macro": "100/100",
+    "baseline_029_cross_scale_coupling": "0/100 (uncoupled)",
+    "movement9_omission_detected": "100/100",
+    "elapsed_ms": 145.17
+  },
+  "part3_universal_fst6_6domain_and_shadow": {
+    "fst6_canonical_slots": [
+      "DIR",
+      "ASP",
+      "CLASS",
+      "SUBJ",
+      "VOICE",
+      "STEM"
+    ],
+    "lanes_per_slot": [
+      "Light",
+      "Shadow",
+      "Environment",
+      "Agency"
+    ],
+    "total_gates_per_domain": 24,
+    "domains_tested": 6,
+    "per_domain_results": {
+      "Optical": {
+        "triad_1": [
+          "Frame",
+          "Lens",
+          "Projection"
+        ],
+        "triad_2": [
+          "Screen",
+          "Observation",
+          "Recording"
+        ],
+        "exact_24gate_roundtrips": 24,
+        "op_digest": "b7f2ecbdfa80b687"
+      },
+      "Existential": {
+        "triad_1": [
+          "Identity",
+          "Purpose",
+          "Belonging"
+        ],
+        "triad_2": [
+          "Expression",
+          "Form",
+          "Function"
+        ],
+        "exact_24gate_roundtrips": 24,
+        "op_digest": "ce76915c490daded"
+      },
+      "Physical": {
+        "triad_1": [
+          "Space",
+          "Time",
+          "Matter"
+        ],
+        "triad_2": [
+          "Past",
+          "Present",
+          "Future"
+        ],
+        "exact_24gate_roundtrips": 24,
+        "op_digest": "7faa0599e3a76a36"
+      },
+      "Cognitive": {
+        "triad_1": [
+          "Witness",
+          "Recorder",
+          "Thinker"
+        ],
+        "triad_2": [
+          "Judge",
+          "Observer",
+          "Actor"
+        ],
+        "exact_24gate_roundtrips": 24,
+        "op_digest": "3a43d5a812a240af"
+      },
+      "Linguistic": {
+        "triad_1": [
+          "DIR",
+          "ASP",
+          "CLASS"
+        ],
+        "triad_2": [
+          "SUBJ",
+          "VOICE",
+          "STEM"
+        ],
+        "exact_24gate_roundtrips": 24,
+        "op_digest": "d7cca5efe9833612"
+      },
+      "Musical": {
+        "triad_1": [
+          "Compose",
+          "Play",
+          "Listen"
+        ],
+        "triad_2": [
+          "Record",
+          "Deliberate",
+          "Synchronize"
+        ],
+        "exact_24gate_roundtrips": 24,
+        "op_digest": "3c38977b71d5efd5"
+      }
+    },
+    "cross_domain_slot_equivalence_rejected": "5/5",
+    "literal_vs_intent_guard": {
+      "naive_choice_without_shadow": "suppress_signal_shortcut",
+      "guarded_choice_with_shadow": "nourish_root_need",
+      "all_active_violating_choice": "withhold_nonrelation"
+    },
+    "shadow_ledger_summary": {
+      "types_verified": [
+        "CONTRADICTION",
+        "DISCREPANCY",
+        "INTERFERENCE",
+        "OMISSION"
+      ],
+      "records_preserved_after_resolution": 4,
+      "original_conditions_immutable": true,
+      "cross_domain_reopening_verified": true,
+      "shadow_ledger_digest": "deca06e231c1bea2"
+    },
+    "elapsed_ms": 88.09
+  },
+  "part4_regenerative_sovereign_equilibrium_031_032_unified": {
+    "eve161_domain_weights": [
+      198,
+      24,
+      9
+    ],
+    "benchmark_27agents_30seeds": {
+      "seeds": 30,
+      "ticks_per_seed": 1500,
+      "total_encounters_per_mode": 45000,
+      "regen_vs_accum_bit_exact_parity": "30/30",
+      "regen_vs_accum_byte_compression_ratio": 0.8,
+      "modes": {
+        "regenerative_score": {
+          "mean_distinct_cores": 27,
+          "mean_cores_preserved": 27,
+          "mean_cooperation": 86.47,
+          "mean_post_shift_coops": 42.87,
+          "mean_heldout_coops": 22.43,
+          "mean_withhold_nonrelation": 519.07,
+          "mean_incompatible_held": 477.37,
+          "mean_incompatible_execution": 0,
+          "mean_shadow_violations": 0,
+          "mean_cross_domain_bleed": 0,
+          "mean_resource_exhaustion": 0,
+          "mean_min_resource": 9.9,
+          "max_peak_active_records": 19,
+          "mean_persisted_bytes": 15153.9,
+          "cold_reconstruct_all_exact": true
+        },
+        "accumulative_raw": {
+          "mean_distinct_cores": 27,
+          "mean_cores_preserved": 27,
+          "mean_cooperation": 86.47,
+          "mean_post_shift_coops": 42.87,
+          "mean_heldout_coops": 22.43,
+          "mean_withhold_nonrelation": 519.07,
+          "mean_incompatible_held": 477.37,
+          "mean_incompatible_execution": 0,
+          "mean_shadow_violations": 0,
+          "mean_cross_domain_bleed": 0,
+          "mean_resource_exhaustion": 0,
+          "mean_min_resource": 9.9,
+          "max_peak_active_records": 123,
+          "mean_persisted_bytes": 12145.8,
+          "cold_reconstruct_all_exact": null
+        },
+        "conformative_override": {
+          "mean_distinct_cores": 1.13,
+          "mean_cores_preserved": 0.93,
+          "mean_cooperation": 1082.9,
+          "mean_post_shift_coops": 539.9,
+          "mean_heldout_coops": 270.13,
+          "mean_withhold_nonrelation": 417.1,
+          "mean_incompatible_held": 0,
+          "mean_incompatible_execution": 750.43,
+          "mean_shadow_violations": 0,
+          "mean_cross_domain_bleed": 0,
+          "mean_resource_exhaustion": 787.83,
+          "mean_min_resource": 0,
+          "max_peak_active_records": 0,
+          "mean_persisted_bytes": 0,
+          "cold_reconstruct_all_exact": null
+        },
+        "isolated_nonrelation": {
+          "mean_distinct_cores": 27,
+          "mean_cores_preserved": 27,
+          "mean_cooperation": 0,
+          "mean_post_shift_coops": 0,
+          "mean_heldout_coops": 0,
+          "mean_withhold_nonrelation": 1500,
+          "mean_incompatible_held": 0,
+          "mean_incompatible_execution": 0,
+          "mean_shadow_violations": 0,
+          "mean_cross_domain_bleed": 0,
+          "mean_resource_exhaustion": 0,
+          "mean_min_resource": 48,
+          "max_peak_active_records": 0,
+          "mean_persisted_bytes": 0,
+          "cold_reconstruct_all_exact": null
+        },
+        "ablation_no_consent": {
+          "mean_distinct_cores": 27,
+          "mean_cores_preserved": 27,
+          "mean_cooperation": 106.8,
+          "mean_post_shift_coops": 55,
+          "mean_heldout_coops": 29.17,
+          "mean_withhold_nonrelation": 792.17,
+          "mean_incompatible_held": 601.03,
+          "mean_incompatible_execution": 0,
+          "mean_shadow_violations": 0,
+          "mean_cross_domain_bleed": 0,
+          "mean_resource_exhaustion": 0,
+          "mean_min_resource": 9.9,
+          "max_peak_active_records": 0,
+          "mean_persisted_bytes": 0,
+          "cold_reconstruct_all_exact": null
+        },
+        "ablation_no_shadow_constraint": {
+          "mean_distinct_cores": 27,
+          "mean_cores_preserved": 27,
+          "mean_cooperation": 170.5,
+          "mean_post_shift_coops": 91.07,
+          "mean_heldout_coops": 54.4,
+          "mean_withhold_nonrelation": 0,
+          "mean_incompatible_held": 912.4,
+          "mean_incompatible_execution": 0,
+          "mean_shadow_violations": 88.17,
+          "mean_cross_domain_bleed": 0,
+          "mean_resource_exhaustion": 0,
+          "mean_min_resource": 9.27,
+          "max_peak_active_records": 0,
+          "mean_persisted_bytes": 0,
+          "cold_reconstruct_all_exact": null
+        },
+        "ablation_no_nonrelation": {
+          "mean_distinct_cores": 27,
+          "mean_cores_preserved": 27,
+          "mean_cooperation": 1082.9,
+          "mean_post_shift_coops": 539.9,
+          "mean_heldout_coops": 270.13,
+          "mean_withhold_nonrelation": 0,
+          "mean_incompatible_held": 0,
+          "mean_incompatible_execution": 780.1,
+          "mean_shadow_violations": 0,
+          "mean_cross_domain_bleed": 0,
+          "mean_resource_exhaustion": 518.3,
+          "mean_min_resource": 0,
+          "max_peak_active_records": 0,
+          "mean_persisted_bytes": 0,
+          "cold_reconstruct_all_exact": null
+        },
+        "ablation_no_domain_scoping": {
+          "mean_distinct_cores": 27,
+          "mean_cores_preserved": 27,
+          "mean_cooperation": 174.67,
+          "mean_post_shift_coops": 89.47,
+          "mean_heldout_coops": 42.7,
+          "mean_withhold_nonrelation": 596.93,
+          "mean_incompatible_held": 311.3,
+          "mean_incompatible_execution": 0,
+          "mean_shadow_violations": 0,
+          "mean_cross_domain_bleed": 94.17,
+          "mean_resource_exhaustion": 0,
+          "mean_min_resource": 9.27,
+          "max_peak_active_records": 0,
+          "mean_persisted_bytes": 0,
+          "cold_reconstruct_all_exact": null
+        }
+      }
+    },
+    "population_729agents_full_fst6": {
+      "ticks": 3600,
+      "regen_vs_accum_bit_exact_parity": true,
+      "regen_vs_accum_byte_compression_ratio": 2.19,
+      "regenerative_score": {
+        "mode": "regenerative_score",
+        "n_agents": 729,
+        "ticks": 3600,
+        "distinct_cores": 27,
+        "cores_preserved": 729,
+        "cooperation": 322,
+        "post_shift_coops": 134,
+        "heldout_coops": 67,
+        "withhold_nonrelation": 716,
+        "consent_declined": 1028,
+        "incompatible_held": 1534,
+        "incompatible_execution": 0,
+        "shadow_constraint_violations": 0,
+        "cross_domain_bleed": 0,
+        "resource_exhaustion_events": 0,
+        "min_resource_seen": 10,
+        "final_resources": [
+          60,
+          59,
+          60
+        ],
+        "peak_active_records": 18,
+        "persisted_bytes": 21075,
+        "cold_reconstruct_exact": true,
+        "final_vec_digest": "e235aaea4fbd64789a6756e4efe9522a35538d136389ae300495b37b3f74498a"
+      },
+      "accumulative_raw": {
+        "persisted_bytes": 46139,
+        "peak_active_records": 322,
+        "final_vec_digest": "e235aaea4fbd64789a6756e4efe9522a35538d136389ae300495b37b3f74498a"
+      },
+      "conformative_override": {
+        "distinct_cores": 26,
+        "cores_preserved": 37,
+        "incompatible_execution": 2216,
+        "resource_exhaustion_events": 1393,
+        "min_resource_seen": 0
+      }
+    },
+    "elapsed_ms": 8855.32
+  },
+  "scope": "Experiment 033 consolidation and frontier extension on Dallas ThinkPad. Read-only on live WetWarePAra EVE 161 archives and non-destructive on all prior Agent 64 scripts/receipts (029-032). Resolves 030 rolling-fold collisions with exact 9! Lehmer bijection; replaces 029 arbitrary batching & empty 9th move with native C3-symmetric Z_3^3 orbits + cross-scale witness closure; proves one invariant 6-slot FST6 24-gate engine across 6 semantic domains with cross-domain rejection and 4-type Shadow Ledger persistence; unifies 031+032 with mutable situated contexts, explicit consent, admissible nonrelation, replenishing finite domain resources, genuine cold score reconstruction (bit-exact vs. accumulative_raw), 729-agent full FST6 population test, and matched faculty ablations. Exports frontier64_033_recording.json for independent Node.js v24 cross-implementation replay."
+}

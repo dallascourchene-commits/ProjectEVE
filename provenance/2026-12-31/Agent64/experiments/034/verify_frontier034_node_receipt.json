@@ -1,0 +1,54 @@
+{
+  "verifier": "verify_frontier034_node.mjs",
+  "runtime": "Node.js v24.18.0 OpenSSL native Ed25519 (zero Python invoked)",
+  "recording_verified": "C:\\AuraConnectome\\Agent64-Research\\frontier64_034_recording.json",
+  "recording_bytes": 39160,
+  "pillar1_in_node": {
+    "authentic_3of3_envelopes_verified": 36,
+    "total_ed25519_transfer_sigs_verified": 108,
+    "receipt_chain_head_bit_exact": true,
+    "node_chain_head": "e9e34afa55255e654c4ee7598d17eb2753dcf8ce5f2dff65b07a724db1bc2b37",
+    "adversarial_attacks_blocked": "8/8",
+    "wrong_admissions": 0,
+    "attack_statuses": {
+      "forged_self_signature": {
+        "admitted": false,
+        "status": "DENIED_ED25519_AUTH_FAILED"
+      },
+      "missing_other_consent_sig": {
+        "admitted": false,
+        "status": "DENIED_ED25519_AUTH_FAILED"
+      },
+      "missing_env_witness_sig": {
+        "admitted": false,
+        "status": "DENIED_ED25519_AUTH_FAILED"
+      },
+      "payload_tamper_post_sign": {
+        "admitted": false,
+        "status": "DENIED_ED25519_AUTH_FAILED"
+      },
+      "replay_attack_reused_nonce": {
+        "admitted": false,
+        "status": "DENIED_REPLAY_NONCE"
+      },
+      "stale_epoch_envelope": {
+        "admitted": false,
+        "status": "DENIED_STALE_EPOCH"
+      },
+      "cross_domain_signature_transplant": {
+        "admitted": false,
+        "status": "DENIED_CROSS_DOMAIN_TRANSPLANT"
+      },
+      "rs_consistent_unauthenticated_packet": {
+        "admitted": false,
+        "status": "DENIED_ED25519_AUTH_FAILED"
+      }
+    }
+  },
+  "pillar3_in_node": {
+    "self_signed_developmental_receipts_verified": "30/30",
+    "revision_tamper_detected": true
+  },
+  "total_ed25519_signatures_verified_cross_runtime": 138,
+  "total_elapsed_ms": 38.15
+}

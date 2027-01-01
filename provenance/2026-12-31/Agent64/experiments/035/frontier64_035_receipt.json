@@ -1,0 +1,345 @@
+{
+  "script": "frontier64_035_minecraft_bridge.py",
+  "dataset_read_only": "C:\\AuraConnectome\\WetwareResearch\\Minecraft\\archive-10h-20261225T143634Z\\shared.jsonl",
+  "dataset_size_bytes": 134356011,
+  "live_agents_modified": false,
+  "observation_window_utc": [
+    "2026-12-25T04:36:34.358Z",
+    "2026-12-25T14:36:33.964Z"
+  ],
+  "duration_hours": 9.9999,
+  "total_events_parsed": 612027,
+  "event_type_counts": {
+    "action": 371508,
+    "interaction": 189734,
+    "proximity": 35749,
+    "communication": 15036
+  },
+  "parse_elapsed_ms": 12596.6,
+  "faculty_1_temporal": {
+    "per_agent": {
+      "Amelia": {
+        "action_dt_median_s": 0.002,
+        "action_dt_p90_s": 1.0,
+        "action_dt_cv": 2.183,
+        "activity_10s_bin_fano_factor": 0.53,
+        "marginal_op_entropy_bits": 5.6231,
+        "markov_conditional_entropy_bits": 1.4435,
+        "shuffled_null_conditional_entropy_bits": 5.555,
+        "temporal_predictability_gain_bits": 4.1115
+      },
+      "Aster": {
+        "action_dt_median_s": 0.002,
+        "action_dt_p90_s": 1.0,
+        "action_dt_cv": 2.368,
+        "activity_10s_bin_fano_factor": 0.81,
+        "marginal_op_entropy_bits": 5.6217,
+        "markov_conditional_entropy_bits": 1.7112,
+        "shuffled_null_conditional_entropy_bits": 5.5514,
+        "temporal_predictability_gain_bits": 3.8401
+      }
+    },
+    "cross_agent_10s_activity_pearson_r": 0.1096,
+    "circular_shift_null_mean_r": -0.0056,
+    "circular_shift_null_p95_r": 0.0363,
+    "circular_shift_two_sided_p": 0.0
+  },
+  "faculty_2_spatial": {
+    "per_agent": {
+      "Amelia": {
+        "path_length_blocks": 84885.8,
+        "bbox_x": [
+          -32.6,
+          35.6
+        ],
+        "bbox_y": [
+          -63.0,
+          -57.8
+        ],
+        "bbox_z": [
+          -24.4,
+          29.6
+        ],
+        "unique_4x4_cells_visited": 140,
+        "top5_destination_dwell_share": 0.165,
+        "cells_revisited_ge5_fraction": 0.8286,
+        "random_walk_null_unique_cells": 3304,
+        "random_walk_null_top5_share": 0.0095,
+        "destination_recurrence_ratio_vs_rw": 17.28,
+        "items_max_observed_in_inventory": {
+          "slime_ball": 36,
+          "dirt": 33,
+          "arrow": 2,
+          "bone": 2,
+          "rotten_flesh": 2
+        },
+        "inventory_gain_events_detected": 100,
+        "sample_inventory_gains": [
+          {
+            "rel_t_s": 546.5,
+            "gains": {
+              "slime_ball": 14
+            },
+            "cell": [
+              1,
+              -1
+            ]
+          },
+          {
+            "rel_t_s": 548.5,
+            "gains": {
+              "slime_ball": 3
+            },
+            "cell": [
+              0,
+              -2
+            ]
+          },
+          {
+            "rel_t_s": 549.5,
+            "gains": {
+              "slime_ball": 6
+            },
+            "cell": [
+              0,
+              -1
+            ]
+          },
+          {
+            "rel_t_s": 575.7,
+            "gains": {
+              "dirt": 12
+            },
+            "cell": [
+              1,
+              -2
+            ]
+          },
+          {
+            "rel_t_s": 576.7,
+            "gains": {
+              "slime_ball": 1
+            },
+            "cell": [
+              1,
+              -1
+            ]
+          },
+          {
+            "rel_t_s": 583.7,
+            "gains": {
+              "slime_ball": 2
+            },
+            "cell": [
+              0,
+              -1
+            ]
+          }
+        ]
+      },
+      "Aster": {
+        "path_length_blocks": 77079.2,
+        "bbox_x": [
+          -47.2,
+          42.7
+        ],
+        "bbox_y": [
+          -63.0,
+          -58.0
+        ],
+        "bbox_z": [
+          -35.7,
+          40.7
+        ],
+        "unique_4x4_cells_visited": 214,
+        "top5_destination_dwell_share": 0.1547,
+        "cells_revisited_ge5_fraction": 0.6729,
+        "random_walk_null_unique_cells": 3441,
+        "random_walk_null_top5_share": 0.0099,
+        "destination_recurrence_ratio_vs_rw": 15.63,
+        "items_max_observed_in_inventory": {
+          "slime_ball": 36,
+          "bone": 2,
+          "dirt": 32,
+          "arrow": 2,
+          "rotten_flesh": 2
+        },
+        "inventory_gain_events_detected": 100,
+        "sample_inventory_gains": [
+          {
+            "rel_t_s": 592.8,
+            "gains": {
+              "slime_ball": 2
+            },
+            "cell": [
+              -3,
+              -3
+            ]
+          },
+          {
+            "rel_t_s": 593.8,
+            "gains": {
+              "slime_ball": 2
+            },
+            "cell": [
+              -3,
+              -3
+            ]
+          },
+          {
+            "rel_t_s": 597.8,
+            "gains": {
+              "bone": 1
+            },
+            "cell": [
+              -3,
+              -1
+            ]
+          },
+          {
+            "rel_t_s": 710.4,
+            "gains": {
+              "bone": 1
+            },
+            "cell": [
+              -1,
+              0
+            ]
+          },
+          {
+            "rel_t_s": 852.4,
+            "gains": {
+              "dirt": 32
+            },
+            "cell": [
+              -1,
+              2
+            ]
+          },
+          {
+            "rel_t_s": 994.5,
+            "gains": {
+              "bone": 1
+            },
+            "cell": [
+              -2,
+              -3
+            ]
+          }
+        ]
+      }
+    },
+    "proximity_regimes": {
+      "independent_ge_24": 4722,
+      "mid_8_to_24": 23548,
+      "close_lt_8": 7479
+    },
+    "top20_destination_overlap_jaccard": 0.4286
+  },
+  "faculty_3_relational": {
+    "operation_repertoire_jsd_bits": 0.0,
+    "amelia_top5_ops": [
+      [
+        "action:craft",
+        7512
+      ],
+      [
+        "action:dig",
+        7512
+      ],
+      [
+        "action:look",
+        7512
+      ],
+      [
+        "action:use",
+        7512
+      ],
+      [
+        "action:slot",
+        7512
+      ]
+    ],
+    "aster_top5_ops": [
+      [
+        "action:place",
+        7528
+      ],
+      [
+        "action:use",
+        7526
+      ],
+      [
+        "action:dig",
+        7526
+      ],
+      [
+        "action:sleep",
+        7526
+      ],
+      [
+        "action:drop",
+        7526
+      ]
+    ],
+    "communication_raw_records": 15036,
+    "communication_dedup_utterances": 3865,
+    "dedup_by_sender": {
+      "Aster": 3865
+    },
+    "vocab_entropy_bits": {
+      "Amelia": 0.0,
+      "Aster": 4.693
+    },
+    "turn_taking_alternation_rate": 0.0,
+    "reciprocal_replies_within_15s": 0,
+    "reciprocal_replies_within_60s": 0,
+    "amelia_to_aster_15s_rate": 0.0,
+    "amelia_to_aster_15s_null_mean": 0.0,
+    "aster_to_amelia_15s_rate": 0.0,
+    "aster_to_amelia_15s_null_mean": 0.0,
+    "comm_per_1k_prox_ticks_near_lt12": 210.84,
+    "comm_per_1k_prox_ticks_far_ge12": 210.33
+  },
+  "faculty_4_existential_and_economy": {
+    "hourly_within_amelia_mean_jsd_bits": 0.0014,
+    "hourly_within_aster_mean_jsd_bits": 0.0012,
+    "hourly_between_agents_mean_jsd_bits": 0.0,
+    "identity_continuity_separation_ratio": 0.02,
+    "proximity_regime_adaptation_jsd": {
+      "Amelia": 0.0001,
+      "Aster": 0.0002
+    },
+    "vital_stress_adaptation_jsd": {
+      "Amelia": 0.0097,
+      "Aster": 0.0087
+    },
+    "min_health_observed": {
+      "Amelia": 0.0,
+      "Aster": 0.0
+    },
+    "min_food_observed": {
+      "Amelia": 0.0,
+      "Aster": 0.0
+    },
+    "low_health_prox_ticks": {
+      "Amelia": 21775,
+      "Aster": 22008
+    },
+    "low_food_prox_ticks": {
+      "Amelia": 12405,
+      "Aster": 13371
+    },
+    "regenerative_economy_real_proximity": {
+      "proximity_frames": 35749,
+      "raw_proximity_jsonl_bytes": 35396524,
+      "distilled_delta_checkpoint_bytes": 847303,
+      "checkpoint_interval_K": 200,
+      "byte_reduction_ratio": 41.78,
+      "exact_quantized_trajectory_recovery": true,
+      "note": "Distilled trajectory omits 45-slot inventory/vital fields (lossy on omitted fields, exact at 0.1-block spatial precision); irreducible inventory/health events require hybrid raw witness retention per Pillar 2 law."
+    }
+  },
+  "total_elapsed_ms": 13690.87,
+  "scope": "Experiment 035 read-only observational bridge over Amelia and Aster's frozen 10-hour Minecraft archive (2026-12-25, 612,027 events). Live Amelia and Aster were NOT touched or modified. Evaluates Temporal, Spatial, Relational, and Existential faculties with statistical null controls (shuffled Markov transitions, circular time-shift surrogates, matched-step isotropic random walk) and real-data retention economy. Observational correspondences do not prove intentionality or consciousness."
+}

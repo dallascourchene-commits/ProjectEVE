@@ -1,0 +1,37 @@
+{
+  "verifier": "verify_frontier033_node.mjs",
+  "runtime": "Node.js v24.18.0 (zero Python invoked)",
+  "recording_verified": "C:\\AuraConnectome\\Agent64-Research\\frontier64_033_recording.json",
+  "recording_bytes": 46646,
+  "lehmer_9factorial_bijection_in_node": {
+    "total_permutations": 362880,
+    "distinct_ranks": 362880,
+    "collisions": 0,
+    "exact_roundtrips": 362880,
+    "elapsed_ms": 739.38
+  },
+  "k27_coupled_3scale_in_node": {
+    "forward_output_digest_bit_exact": true,
+    "backward_exact_unwind_3x27": true,
+    "movement9_closure_skip_detected": true,
+    "elapsed_ms": 3.11
+  },
+  "sovereign_729_ecosystem_in_node": {
+    "agents_verified": 729,
+    "generative_score_events_replayed": 322,
+    "shadow_records_verified": 512,
+    "final_vec_digest_bit_exact": true,
+    "shadow_ledger_digest_bit_exact": true,
+    "backward_unwind_all_729_agents_exact": true,
+    "python_final_vec_digest": "e235aaea4fbd64789a6756e4efe9522a35538d136389ae300495b37b3f74498a",
+    "node_final_vec_digest": "e235aaea4fbd64789a6756e4efe9522a35538d136389ae300495b37b3f74498a",
+    "forward_replay_ms": 0.9,
+    "backward_unwind_ms": 1.32
+  },
+  "negative_controls": {
+    "k27_movement9_closure_skip_detected": true,
+    "ecosystem_event_tamper_detected": true,
+    "ecosystem_causal_order_swap_detected": true
+  },
+  "total_elapsed_ms": 756.29
+}

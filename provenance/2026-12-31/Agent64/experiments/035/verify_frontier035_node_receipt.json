@@ -1,0 +1,34 @@
+{
+  "verifier": "verify_frontier035_node.mjs",
+  "runtime": "Node.js v24.18.0 (zero Python invoked)",
+  "dataset_read_only": "C:\\AuraConnectome\\WetwareResearch\\Minecraft\\archive-10h-20261225T143634Z\\shared.jsonl",
+  "live_agents_modified": false,
+  "total_events_verified": 612027,
+  "type_counts": {
+    "action": 371508,
+    "interaction": 189734,
+    "proximity": 35749,
+    "communication": 15036
+  },
+  "proximity_regimes": {
+    "close_lt_8": 7479,
+    "mid_8_to_24": 23548,
+    "independent_ge_24": 4722
+  },
+  "unique_4x4_cells": {
+    "Amelia": 140,
+    "Aster": 214
+  },
+  "operation_repertoire_jsd_bits": 0,
+  "communication_dedup_utterances": 3865,
+  "parity_checks_vs_python": {
+    "total_events_exact": true,
+    "type_counts_exact": true,
+    "proximity_regimes_exact": true,
+    "unique_cells_amelia_exact": true,
+    "unique_cells_aster_exact": true,
+    "op_repertoire_jsd_exact": true,
+    "dedup_comms_exact": true
+  },
+  "total_elapsed_ms": 3279.92
+}

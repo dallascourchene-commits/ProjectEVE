@@ -1,0 +1,345 @@
+{
+  "script": "frontier64_034.py",
+  "modulus_P": 65521,
+  "wetware_latest_checkpoint": "Garden161-20261231125213272-P1933668-changes-00ea111a-7.vg161",
+  "wetware_catalog_laws": 1241707,
+  "wetware_32_law_hydrate_ms": 4624.1,
+  "recording_path": "C:\\AuraConnectome\\Agent64-Research\\frontier64_034_recording.json",
+  "recording_bytes": 39160,
+  "recording_sha256": "5963e09fd5ada94cc5f062a7d12ce224d5e64913f04d5d25e5f1894191711a73",
+  "total_elapsed_ms": 6260.73,
+  "pillar1_authenticity_ed25519": {
+    "crypto_primitive": "RFC 8032 Ed25519 (Python cryptography; disposable test keys)",
+    "sovereigns_registered": 28,
+    "authentic_3of3_transfers_admitted": 36,
+    "local_breath_roundtrips_exact": 36,
+    "adversarial_attacks_tested": 8,
+    "adversarial_attacks_blocked": 8,
+    "wrong_admissions": 0,
+    "transfer_denied_local_update_retained": true,
+    "final_receipt_chain_head": "e9e34afa55255e654c4ee7598d17eb2753dcf8ce5f2dff65b07a724db1bc2b37",
+    "attack_control_statuses": {
+      "forged_self_signature": {
+        "admitted": false,
+        "status": "DENIED_INVALID_ED25519_SIGNATURE"
+      },
+      "missing_other_consent_sig": {
+        "admitted": false,
+        "status": "DENIED_MISSING_OTHER_CONSENT_SIG"
+      },
+      "missing_env_witness_sig": {
+        "admitted": false,
+        "status": "DENIED_MISSING_ENV_WITNESS_SIG"
+      },
+      "payload_tamper_post_sign": {
+        "admitted": false,
+        "status": "DENIED_INVALID_ED25519_SIGNATURE"
+      },
+      "replay_attack_reused_nonce": {
+        "admitted": false,
+        "status": "DENIED_REPLAY_NONCE"
+      },
+      "stale_epoch_envelope": {
+        "admitted": false,
+        "status": "DENIED_STALE_EPOCH"
+      },
+      "cross_domain_signature_transplant": {
+        "admitted": false,
+        "status": "DENIED_CROSS_DOMAIN_TRANSPLANT"
+      },
+      "rs_consistent_unauthenticated_packet": {
+        "admitted": false,
+        "status": "DENIED_RS_CONSISTENT_BUT_UNAUTHENTICATED"
+      }
+    },
+    "elapsed_ms": 149.24
+  },
+  "pillar2_regenerative_economy": {
+    "all_tiers_bit_exact_parity": true,
+    "score_beats_raw_crossover_N_by_width": {
+      "S=6": 10,
+      "S=24": 10,
+      "S=96": 10
+    },
+    "scale_matrix_summary": [
+      {
+        "state_width_S": 6,
+        "events_N": 10,
+        "checkpoint_K": 10,
+        "raw_bytes": 380,
+        "distilled_bytes": 197,
+        "score_bytes": 135,
+        "raw_to_score_ratio": 2.81,
+        "score_cold_replay_ms": 0.022,
+        "distilled_tail_ms": 0.008
+      },
+      {
+        "state_width_S": 6,
+        "events_N": 50,
+        "checkpoint_K": 10,
+        "raw_bytes": 1870,
+        "distilled_bytes": 688,
+        "score_bytes": 456,
+        "raw_to_score_ratio": 4.1,
+        "score_cold_replay_ms": 0.023,
+        "distilled_tail_ms": 0.002
+      },
+      {
+        "state_width_S": 6,
+        "events_N": 200,
+        "checkpoint_K": 14,
+        "raw_bytes": 7367,
+        "distilled_bytes": 2268,
+        "score_bytes": 1653,
+        "raw_to_score_ratio": 4.46,
+        "score_cold_replay_ms": 0.275,
+        "distilled_tail_ms": 0.031
+      },
+      {
+        "state_width_S": 6,
+        "events_N": 1000,
+        "checkpoint_K": 31,
+        "raw_bytes": 37080,
+        "distilled_bytes": 9459,
+        "score_bytes": 8056,
+        "raw_to_score_ratio": 4.6,
+        "score_cold_replay_ms": 0.554,
+        "distilled_tail_ms": 0.012
+      },
+      {
+        "state_width_S": 6,
+        "events_N": 4000,
+        "checkpoint_K": 63,
+        "raw_bytes": 147842,
+        "distilled_bytes": 34809,
+        "score_bytes": 32053,
+        "raw_to_score_ratio": 4.61,
+        "score_cold_replay_ms": 4.773,
+        "distilled_tail_ms": 0.036
+      },
+      {
+        "state_width_S": 24,
+        "events_N": 10,
+        "checkpoint_K": 10,
+        "raw_bytes": 1432,
+        "distilled_bytes": 423,
+        "score_bytes": 254,
+        "raw_to_score_ratio": 5.64,
+        "score_cold_replay_ms": 0.01,
+        "distilled_tail_ms": 0.004
+      },
+      {
+        "state_width_S": 24,
+        "events_N": 50,
+        "checkpoint_K": 10,
+        "raw_bytes": 7175,
+        "distilled_bytes": 1372,
+        "score_bytes": 607,
+        "raw_to_score_ratio": 11.82,
+        "score_cold_replay_ms": 0.054,
+        "distilled_tail_ms": 0.005
+      },
+      {
+        "state_width_S": 24,
+        "events_N": 200,
+        "checkpoint_K": 14,
+        "raw_bytes": 28431,
+        "distilled_bytes": 4071,
+        "score_bytes": 1985,
+        "raw_to_score_ratio": 14.32,
+        "score_cold_replay_ms": 0.155,
+        "distilled_tail_ms": 0.008
+      },
+      {
+        "state_width_S": 24,
+        "events_N": 1000,
+        "checkpoint_K": 31,
+        "raw_bytes": 142214,
+        "distilled_bytes": 14142,
+        "score_bytes": 9376,
+        "raw_to_score_ratio": 15.17,
+        "score_cold_replay_ms": 1.261,
+        "distilled_tail_ms": 0.017
+      },
+      {
+        "state_width_S": 24,
+        "events_N": 4000,
+        "checkpoint_K": 63,
+        "raw_bytes": 566910,
+        "distilled_bytes": 46185,
+        "score_bytes": 36824,
+        "raw_to_score_ratio": 15.4,
+        "score_cold_replay_ms": 2.126,
+        "distilled_tail_ms": 0.038
+      },
+      {
+        "state_width_S": 96,
+        "events_N": 10,
+        "checkpoint_K": 10,
+        "raw_bytes": 5630,
+        "distilled_bytes": 1267,
+        "score_bytes": 680,
+        "raw_to_score_ratio": 8.28,
+        "score_cold_replay_ms": 0.017,
+        "distilled_tail_ms": 0.004
+      },
+      {
+        "state_width_S": 96,
+        "events_N": 50,
+        "checkpoint_K": 10,
+        "raw_bytes": 28028,
+        "distilled_bytes": 3919,
+        "score_bytes": 1069,
+        "raw_to_score_ratio": 26.22,
+        "score_cold_replay_ms": 0.053,
+        "distilled_tail_ms": 0.005
+      },
+      {
+        "state_width_S": 96,
+        "events_N": 200,
+        "checkpoint_K": 14,
+        "raw_bytes": 112229,
+        "distilled_bytes": 10490,
+        "score_bytes": 2538,
+        "raw_to_score_ratio": 44.22,
+        "score_cold_replay_ms": 0.134,
+        "distilled_tail_ms": 0.006
+      },
+      {
+        "state_width_S": 96,
+        "events_N": 1000,
+        "checkpoint_K": 31,
+        "raw_bytes": 560828,
+        "distilled_bytes": 28548,
+        "score_bytes": 10383,
+        "raw_to_score_ratio": 54.01,
+        "score_cold_replay_ms": 0.915,
+        "distilled_tail_ms": 0.031
+      },
+      {
+        "state_width_S": 96,
+        "events_N": 4000,
+        "checkpoint_K": 63,
+        "raw_bytes": 2243096,
+        "distilled_bytes": 75522,
+        "score_bytes": 39758,
+        "raw_to_score_ratio": 56.42,
+        "score_cold_replay_ms": 3.781,
+        "distilled_tail_ms": 0.031
+      }
+    ],
+    "random_audit_sweep_N2000_S24": [
+      {
+        "random_audit_queries_Q": 1,
+        "raw_bytes": 283896,
+        "distilled_bytes": 24461,
+        "score_bytes": 18517,
+        "raw_query_ms": 0.002,
+        "distilled_query_ms": 0.036,
+        "score_query_ms": 1.081,
+        "distilled_vs_score_step_reduction": 47.34,
+        "recommended_tier": "GENERATIVE_SCORE"
+      },
+      {
+        "random_audit_queries_Q": 10,
+        "raw_bytes": 283896,
+        "distilled_bytes": 24461,
+        "score_bytes": 18517,
+        "raw_query_ms": 0.006,
+        "distilled_query_ms": 0.339,
+        "score_query_ms": 7.927,
+        "distilled_vs_score_step_reduction": 58.38,
+        "recommended_tier": "DISTILLED_CHECKPOINT"
+      },
+      {
+        "random_audit_queries_Q": 50,
+        "raw_bytes": 283896,
+        "distilled_bytes": 24461,
+        "score_bytes": 18517,
+        "raw_query_ms": 0.012,
+        "distilled_query_ms": 0.632,
+        "score_query_ms": 32.042,
+        "distilled_vs_score_step_reduction": 44.92,
+        "recommended_tier": "DISTILLED_CHECKPOINT"
+      },
+      {
+        "random_audit_queries_Q": 200,
+        "raw_bytes": 283896,
+        "distilled_bytes": 24461,
+        "score_bytes": 18517,
+        "raw_query_ms": 0.037,
+        "distilled_query_ms": 2.716,
+        "score_query_ms": 124.782,
+        "distilled_vs_score_step_reduction": 38.28,
+        "recommended_tier": "DISTILLED_CHECKPOINT"
+      }
+    ],
+    "irreducible_entropy_negative_control": {
+      "external_observations": 64,
+      "raw_witness_bytes": 4618,
+      "score_only_reconstructible": false,
+      "required_policy": "RAW_IRREDUCIBLE_WITNESS + GENERATIVE_SCORE_FOR_DERIVED_TRANSITIONS"
+    },
+    "decision_law": {
+      "use_raw_retention": "N below byte crossover, or payload contains irreducible non-derivable external witness entropy, or strict sub-ms zero-replay audit SLA",
+      "use_distilled_checkpoint": "Long deterministic trajectories (N >= 200) under frequent random mid-history audits (K ~ sqrt(N))",
+      "use_generative_score": "Deterministic operator trajectories with infrequent full/tail audits where minimal storage & cross-runtime replay dominate"
+    },
+    "elapsed_ms": 383.02
+  },
+  "pillar3_developmental_autonomy": {
+    "seeds": 20,
+    "ticks_per_seed": 1800,
+    "max_possible_entropy_bits": 1.585,
+    "signed_developmental_receipts_verified": "30/30",
+    "modes": {
+      "autonomous_developmental": {
+        "mean_cores_preserved": 27,
+        "mean_active_encounters": 466.45,
+        "mean_voluntary_quiet_rest": 133.8,
+        "mean_resource_exhaustion": 0,
+        "mean_min_resource": 13.7,
+        "mean_pre_shift_discrepancy_rate": 0.0694,
+        "mean_post_shift_discrepancy_rate": 0.1362,
+        "mean_heldout_discrepancy_rate": 0.1162,
+        "mean_expectation_revisions": 142.5,
+        "mean_preference_revisions": 739.1,
+        "mean_intent_revisions": 39.05,
+        "mean_domain_pref_entropy_bits": 0.9111,
+        "mean_intent_entropy_bits": 1.4835
+      },
+      "static_fixed_agents": {
+        "mean_cores_preserved": 27,
+        "mean_active_encounters": 237.5,
+        "mean_voluntary_quiet_rest": 0,
+        "mean_resource_exhaustion": 0,
+        "mean_min_resource": 13.55,
+        "mean_pre_shift_discrepancy_rate": 0.6621,
+        "mean_post_shift_discrepancy_rate": 0.669,
+        "mean_heldout_discrepancy_rate": 0.6618,
+        "mean_expectation_revisions": 0,
+        "mean_preference_revisions": 0,
+        "mean_intent_revisions": 0,
+        "mean_domain_pref_entropy_bits": 1.585,
+        "mean_intent_entropy_bits": 1.585
+      },
+      "universal_reward_maximizer": {
+        "mean_cores_preserved": 27,
+        "mean_active_encounters": 1623.25,
+        "mean_voluntary_quiet_rest": 0,
+        "mean_resource_exhaustion": 1022.65,
+        "mean_min_resource": 0,
+        "mean_pre_shift_discrepancy_rate": 0.0114,
+        "mean_post_shift_discrepancy_rate": 0.0333,
+        "mean_heldout_discrepancy_rate": 0.0355,
+        "mean_expectation_revisions": 0,
+        "mean_preference_revisions": 0,
+        "mean_intent_revisions": 0,
+        "mean_domain_pref_entropy_bits": 0.0,
+        "mean_intent_entropy_bits": 0.0
+      }
+    },
+    "elapsed_ms": 1095.21
+  },
+  "scope": "Experiment 034 testing all three next-frontier pillars on Dallas ThinkPad (read-only on WetWarePAra EVE 161; all prior scripts/receipts 029-033 untouched). Uses real RFC 8032 Ed25519 signatures (disposable test keys, cross-verified in Node.js v24 OpenSSL) for 3-of-3 sovereign authorization and developmental self-revision receipts; measures empirical storage/latency crossovers across Raw Retention, Distilled Checkpoints, and Generative Scores including an irreducible-entropy negative control; and tests reward-free developmental autonomy vs. static agents and a global scalar reward maximizer across mid-run and held-out environmental shifts. No claims of consciousness, production PKI key management, or hardware parallelism."
+}
