@@ -1,0 +1,19 @@
+{
+  "identities": 729,
+  "contexts": 81,
+  "encounters": 59049,
+  "counts": {
+    "valid": 59049,
+    "exact_inverse": 59049,
+    "optimal_local": 59049
+  },
+  "actions": {
+    "1": 19683,
+    "2": 15552,
+    "0": 23814
+  },
+  "min_distinct_per_context": 729,
+  "max_distinct_per_context": 729,
+  "global_distinct_action_expression": 2187,
+  "elapsed_s": 0.6659607999026775
+}

@@ -1,0 +1,56 @@
+{
+  "trials_per_model": 30,
+  "ticks_per_trial": 10000,
+  "agents": 27,
+  "results": {
+    "accumulative": {
+      "mean": {
+        "incompatible_nonexecution": 6921.733333333334,
+        "cooperation": 2459.8,
+        "renewals": 100.0,
+        "exact_renewals": 100.0,
+        "distinct_identities": 27.0,
+        "identity_preserved": 27.0,
+        "active_records": 10000.0
+      },
+      "peak_records": 10000
+    },
+    "conformative": {
+      "mean": {
+        "incompatible_nonexecution": 1384.5333333333333,
+        "cooperation": 7997.0,
+        "incompatible_execution": 5537.2,
+        "renewals": 100.0,
+        "exact_renewals": 100.0,
+        "distinct_identities": 1.0,
+        "identity_preserved": 1.0,
+        "active_records": 0.0
+      },
+      "peak_records": 0
+    },
+    "isolated": {
+      "mean": {
+        "incompatible_nonexecution": 6921.733333333334,
+        "renewals": 100.0,
+        "exact_renewals": 100.0,
+        "distinct_identities": 27.0,
+        "identity_preserved": 27.0,
+        "active_records": 0.0
+      },
+      "peak_records": 0
+    },
+    "regenerative": {
+      "mean": {
+        "incompatible_nonexecution": 6921.733333333334,
+        "cooperation": 2459.8,
+        "renewals": 100.0,
+        "exact_renewals": 100.0,
+        "distinct_identities": 27.0,
+        "identity_preserved": 27.0,
+        "active_records": 0.0
+      },
+      "peak_records": 1
+    }
+  },
+  "elapsed_s": 4.91710799979046
+}

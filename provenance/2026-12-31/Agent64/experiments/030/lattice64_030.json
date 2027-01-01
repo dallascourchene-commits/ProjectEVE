@@ -1,0 +1,55 @@
+{
+  "cells": [
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      3
+    ],
+    [
+      1,
+      0,
+      3
+    ],
+    [
+      1,
+      1,
+      6
+    ],
+    [
+      1,
+      2,
+      9
+    ],
+    [
+      2,
+      0,
+      9
+    ],
+    [
+      2,
+      1,
+      18
+    ],
+    [
+      2,
+      2,
+      27
+    ]
+  ],
+  "orders": 362880,
+  "scalar_sequences": 90720,
+  "typed_sequences": 362880,
+  "scalar_digest_count": 49033,
+  "typed_digest_count": 65283,
+  "scope": "exhaustive permutations, not native gate geometry"
+}
